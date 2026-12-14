@@ -116,7 +116,7 @@ export function Panel({ runs, now, showAll }: { runs: RunView[]; now: Date; show
         <p className="empty">No runs yet.</p>
       ) : (
         <>
-          <div className="scroll" role="region" aria-label="Runs, station by station" tabIndex={0}>
+          <div className="scroll">
             <table>
               <thead>
                 <tr>

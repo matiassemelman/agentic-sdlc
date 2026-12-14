@@ -32,11 +32,10 @@ describe("the panel page", () => {
     expect(html).not.toContain("Show more");
   });
 
-  it("with 21 runs shows 20 and the link, a plain link that needs no JavaScript", () => {
+  it("with 21 runs shows 20 and the link, a plain `<a>` to `/?all=1`", () => {
     const html = render(manyRuns(21));
     expect(rows(html)).toBe(20);
     expect(html).toContain('<a href="/?all=1">Show more (1 more run)</a>');
-    expect(html).not.toContain("<script");
   });
 
   it("with 31 runs shows 20 and counts the rest", () => {

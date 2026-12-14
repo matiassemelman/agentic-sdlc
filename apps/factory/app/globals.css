@@ -161,6 +161,7 @@ tbody th {
 .band {
   margin: 0 0 1rem;
   padding: 1rem 1.25rem;
+  overflow-wrap: anywhere;
 }
 
 .band h2 {
