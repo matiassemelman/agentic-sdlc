@@ -7,7 +7,7 @@ After this stage a row of the grid opens the page of its run, at `/runs/<number>
 ## Steps
 
 1. Write the work bar's layout as a pure function from a run's view to blocks and flags, with tests.
-2. Write the page at `apps/factory/app/runs/[number]/page.tsx`. It reads the same `readPanel()` as the grid; it adds no query.
+2. Write the page at `apps/factory/app/runs/[number]/page.tsx`. It reads the same source as the grid: the recording until STAGE-003-002 lands, `readPanel()` after. It adds no query.
 3. Make each row of the grid a link to its run, and each station cell a link to that station on the run page.
 4. Run the four gates from the root, then the relay check of the epic on the preview.
 
