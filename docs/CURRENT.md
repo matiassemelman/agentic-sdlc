@@ -8,7 +8,7 @@
 **Paused:** EPIC-001 (`docs/epics/epic-001-factory-v0.md`, reordered 2026-10-20: verification first, people on the loop), at the live drag of STAGE-001-006 and at 005 to 013. No run since 2026-10-21. EPIC-002 (a second factory) is decided and not started; its file is not committed yet.
 
 ## Active Stage
-**STAGE-003-001:** The projection and the grid, on the 11 recorded runs
+**STAGE-003-001, 003, 004 and 002:** built and reviewed on 2026-12-14, on four local branches stacked in that order; none is pushed yet
 **File:** `docs/stages/stage-003-001-grid-on-recorded-runs.md`
 **Phase:** Ready to build. The epic's table is the tracker: one row per stage, with its status and its pull request.
 
@@ -35,7 +35,7 @@
 ## Next Action
 Lookups (watch a run or a PR, read the board, start a run, retry a build, show a guard red, Jira ids, secrets): `docs/runbook.md`.
 
-**Now, EPIC-003:** build STAGE-003-001 as its file says, then follow the epic's table. STAGE-003-002 needs `PANEL_GITHUB_TOKEN` in Vercel, which Matias creates. The items below are EPIC-001's, as they stood on 2026-10-21.
+**Now, EPIC-003:** push `panel/stage-003-001`, `-003`, `-004` and `-002`, open one pull request each, based on the branch before it, and check each preview as its stage file says. Matias merges them in that order. Before STAGE-003-002 merges, Matias puts `PANEL_GITHUB_TOKEN` in Vercel: without it the panel shows a notice and no runs. The items below are EPIC-001's, as they stood on 2026-10-21.
 
 1. **Done on 2026-10-21: the visual of the whole system** (map, one run step by step, how it was built), a private Artifact page: https://claude.ai/artifact/J3nfopg7FpKcv7JriKrtHC. The interview demo used it and passed.
 2. **PRs #40 and #42 conflict.** Once #40 merges, #42 conflicts in `RoomList.tsx` and `e2e/home.spec.ts`. The queue starts the next card when the last one reaches Merge (a run at `station:maintainer` does not keep the factory busy, `board.ts`), so two cards of one epic are built on the same `main`, and nothing rebases an open PR when `main` moves. Decide: wait for the merge before the next card of an epic, or rebase open PRs on each push to `main` (self-healing, 005+).

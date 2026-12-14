@@ -31,7 +31,7 @@ Three first screens and three data plans were compared on the 11 real runs. The 
 | Stage | What ships | Status | PR |
 |---|---|---|---|
 | [STAGE-003-001](../stages/stage-003-001-grid-on-recorded-runs.md) | The projection and the grid, on the 11 recorded runs | Built and reviewed on 2026-12-14; waits for the push, the preview and Matias's merge | |
-| [STAGE-003-002](../stages/stage-003-002-live-read.md) | The live read from GitHub, the cache, the notice when it fails | Ready to build, on top of 004; its preview check and its merge wait for the token | |
+| [STAGE-003-002](../stages/stage-003-002-live-read.md) | The live read from GitHub, the cache, the notice when it fails | Built and reviewed on 2026-12-14, on top of 004; waits for the token, the push, the preview and Matias's merge | |
 | [STAGE-003-003](../stages/stage-003-003-band-and-phone.md) | The band on top, the phone layout, keyboard and contrast | Built and reviewed on 2026-12-14, on top of 001; waits for the push, the preview and Matias's merge | |
 | [STAGE-003-004](../stages/stage-003-004-run-page.md) | The run page with the work bar | Built and reviewed on 2026-12-14, on top of 003; waits for the push, the preview and Matias's merge | |
 | STAGE-003-005 | The line with replay, at `/line` | Not designed | |

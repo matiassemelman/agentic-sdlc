@@ -54,6 +54,6 @@ The code and its tests need no token, so the stage can be built before the token
 
 - [ ] Matias put `PANEL_GITHUB_TOKEN` in Vercel
 - [x] Built and committed on `panel/stage-003-002`
-- [ ] Reviewed by a different agent
+- [x] Reviewed by a different agent (2026-12-14: two findings, both fixed and checked again by the reviewer. A malformed run or event now fails the read, and the run page's clock has its test. GitHub's real answer to the query, sent by hand, goes through this code and gives the 11 recorded runs; the call with a real token is the preview's check)
 - [ ] Pull request open, preview checked
 - [ ] Merged by Matias, relay check on production
