@@ -12,6 +12,12 @@ export const BAR_PX = 300;
 const CHAR_PX = 7;
 const PAD_PX = 6;
 const GAP_PX = 8;
+// How a flag's label is drawn (`.flag-label` and `.pole` in globals.css; a test holds the two to these numbers).
+export const LABEL_OFFSET_PX = 6; // from the pole to the label's box
+export const LABEL_PADDING_PX = 3; // inside the box, each side
+export const POLE_PX = 5;
+// More flags than this and the search for a clear arrangement is skipped: each label gets a row of its own.
+const MAX_SEARCHED_FLAGS = 10;
 
 export type Block = {
   station: Station;
@@ -35,7 +41,7 @@ export type Flag = {
 };
 export type WorkBar = { totalSeconds: number; blocks: Block[]; flags: Flag[]; lanes: number; result: ReturnType<typeof resultOf> };
 
-type RawFlag = Omit<Flag, "lane" | "anchor" | "labelPx">;
+export type RawFlag = Omit<Flag, "lane" | "anchor" | "labelPx">;
 
 const seconds = (span: Span, now: number) => Math.max(0, (span.to === null ? now : Date.parse(span.to)) - Date.parse(span.from)) / 1000;
 
@@ -52,20 +58,46 @@ function widths(worked: number[]): number[] {
   }
 }
 
-// Puts each flag's label in the first row where it does not meet another label.
-function place(raw: RawFlag[]): Flag[] {
-  const taken: { lane: number; from: number; to: number }[] = [];
-  return raw.map((flag) => {
-    const width = flag.label.length * CHAR_PX + PAD_PX;
+type Item = { lane: number; x: number; box: { from: number; to: number } };
+
+// Two labels clash when their boxes meet in one row, or when a pole crosses the other's label. A pole runs from the bar
+// down to the row of its own label, so it crosses every row above it.
+function clash(a: Item, b: Item): boolean {
+  const meet = (p: Item["box"], q: Item["box"]) => p.from < q.to + GAP_PX && q.from < p.to + GAP_PX;
+  const covers = (box: Item["box"], pole: number) => pole + POLE_PX / 2 + 2 > box.from && pole - POLE_PX / 2 - 2 < box.to;
+  return (a.lane === b.lane && meet(a.box, b.box)) || (b.lane <= a.lane && covers(b.box, a.x)) || (a.lane <= b.lane && covers(a.box, b.x));
+}
+
+// The first arrangement, with the fewest rows, in which no two flags clash. When none exists every label gets its own row.
+function arrange(items: Item[]): number[] {
+  const lanes: number[] = [];
+  const fill = (i: number, deepest: number): boolean => {
+    if (i === items.length) return true;
+    for (let lane = 0; lane <= deepest; lane++) {
+      items[i].lane = lane;
+      if (items.slice(0, i).some((other) => clash(other, items[i]))) continue;
+      lanes[i] = lane;
+      if (fill(i + 1, deepest)) return true;
+    }
+    return false;
+  };
+  if (items.length <= MAX_SEARCHED_FLAGS) {
+    for (let deepest = 0; deepest < items.length; deepest++) if (fill(0, deepest)) return lanes;
+  }
+  return items.map((_, i) => i);
+}
+
+// Puts each flag's label where it is drawn: LABEL_OFFSET_PX from its pole, in the row `arrange` finds.
+export function place(raw: RawFlag[]): Flag[] {
+  const items = raw.map((flag): Item & { anchor: Flag["anchor"] } => {
+    const width = flag.label.length * CHAR_PX + 2 * LABEL_PADDING_PX;
     const x = (flag.at / 100) * BAR_PX;
-    const anchor = x + width > BAR_PX ? "end" : "start"; // near the end of the bar the label runs back over it
-    const from = anchor === "start" ? x : x - width;
-    const to = from + width;
-    let lane = 0;
-    while (taken.some((other) => other.lane === lane && from < other.to + GAP_PX && other.from < to + GAP_PX)) lane++;
-    taken.push({ lane, from, to });
-    return { ...flag, lane, anchor, labelPx: { from, to } };
+    const anchor = x + LABEL_OFFSET_PX + width > BAR_PX ? "end" : "start"; // near the end of the bar the label runs back over it
+    const from = anchor === "start" ? x + LABEL_OFFSET_PX : x - LABEL_OFFSET_PX - width;
+    return { lane: 0, x, anchor, box: { from, to: from + width } };
   });
+  const lanes = arrange(items);
+  return raw.map((flag, i) => ({ ...flag, lane: lanes[i], anchor: items[i].anchor, labelPx: items[i].box }));
 }
 
 export function workBar(run: RunView, now: Date): WorkBar {

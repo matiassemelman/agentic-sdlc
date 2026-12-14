@@ -1,10 +1,16 @@
+import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import recorded from "./recorded-runs.json";
-import { BAR_PX, MIN_BLOCK_PERCENT, workBar } from "./workbar";
+import { BAR_PX, LABEL_OFFSET_PX, LABEL_PADDING_PX, MIN_BLOCK_PERCENT, place, POLE_PX, workBar, type WorkBar } from "./workbar";
 import { project, type RecordedEvent, type RecordedIssue } from "./project";
 
 const { recordedAt, issues } = recorded as unknown as { recordedAt: string; issues: RecordedIssue[] };
 const at = new Date(recordedAt);
+// Whether the pole of one flag runs over the label of another: a pole crosses every row down to its own.
+const polesOverLabels = (bar: WorkBar) =>
+  bar.flags.flatMap((a, i) =>
+    bar.flags.filter((b, j) => i !== j && b.lane <= a.lane && (a.at / 100) * BAR_PX > b.labelPx.from && (a.at / 100) * BAR_PX < b.labelPx.to).map((b) => [a.label, b.label]),
+  );
 const barOf = (number: number) => workBar(project(issues.find((i) => i.number === number)!, at), at);
 
 // A made-up history, for the cases no recorded run is in.
@@ -169,7 +175,7 @@ describe("two stops at the same point (labels must not print over each other)", 
     expect(bar.lanes).toBe(2);
   });
 
-  it("never prints two labels over each other in one row, at 375 px, on any recorded run", () => {
+  it("never prints two labels over each other in one row, nor a pole over a label, at 375 px, on any recorded run", () => {
     for (const bars of [bar, ...issues.map((i) => barOf(i.number))]) {
       for (const a of bars.flags) {
         expect(a.labelPx.from).toBeGreaterThanOrEqual(0);
@@ -178,6 +184,7 @@ describe("two stops at the same point (labels must not print over each other)", 
           if (a !== b && a.lane === b.lane) expect(a.labelPx.to <= b.labelPx.from || b.labelPx.to <= a.labelPx.from).toBe(true);
         }
       }
+      expect(polesOverLabels(bars)).toEqual([]);
     }
   });
 });
@@ -191,5 +198,71 @@ describe("the blocks of every recorded run", () => {
         expect(block.width).toBeGreaterThanOrEqual(MIN_BLOCK_PERCENT);
       }
     }
+  });
+});
+
+describe("the labels as they are drawn", () => {
+  const css = readFileSync(new URL("../../app/globals.css", import.meta.url), "utf8");
+  const rule = (selector: string) => {
+    const found = new RegExp(`${selector.replace(/\./g, "\\.")}\\s*\\{([^}]*)\\}`).exec(css);
+    if (!found) throw new Error(`${selector} is not in globals.css`);
+    return found[1];
+  };
+
+  it("sit where the model puts them: the offset, the padding and the pole in globals.css are the model's", () => {
+    expect(rule(".flag-label.start")).toContain(`translateX(${LABEL_OFFSET_PX}px)`);
+    expect(rule(".flag-label.end")).toContain(`translateX(calc(-100% - ${LABEL_OFFSET_PX}px))`);
+    expect(rule(".flag-label")).toContain(`padding: 0 ${LABEL_PADDING_PX}px`);
+    expect(rule(".pole")).toContain(`width: ${POLE_PX}px`);
+  });
+
+  it("keep apart by the box as drawn: a label that starts at its pole and one that ends at its own, 2 px short of meeting in the old model", () => {
+    // "5 min" starts at x = 200 px and "4 min" ends at x = 298 px: 10 px apart as boxes, but the drawn boxes are 6 px off their poles.
+    const flag = (label: string, px: number) => ({ station: "build" as const, kind: "stopped" as const, at: (px / BAR_PX) * 100, seconds: 300, label });
+    const [a, b] = place([flag("5 min", 200), flag("4 min", 298)]);
+    expect([a.anchor, b.anchor]).toEqual(["start", "end"]);
+    expect([a.lane, b.lane]).toEqual([0, 1]);
+  });
+});
+
+describe("a pole runs over the rows above its own", () => {
+  // Build works 30 min. It stops at 10 min for 30 s and again 60 s later: two poles about 10 px apart on a 300 px bar.
+  const history: [string, "on" | "off", string][] = [
+    [day + "10:00:00Z", "on", "station:spec"],
+    [day + "10:00:20Z", "on", "station:build"],
+    [day + "10:00:21Z", "off", "station:spec"],
+    [day + "10:10:20Z", "on", "escalated"],
+    [day + "10:10:50Z", "off", "escalated"],
+    [day + "10:11:50Z", "on", "escalated"],
+    [day + "10:12:20Z", "off", "escalated"],
+    [day + "10:30:50Z", "on", "station:gates"],
+    [day + "10:30:51Z", "off", "station:build"],
+  ];
+  const bar = madeUpBar(history, "10:31:00Z");
+
+  it("sits the two poles close", () => {
+    expect(bar.flags).toHaveLength(2);
+    const gap = ((bar.flags[1].at - bar.flags[0].at) / 100) * BAR_PX;
+    expect(gap).toBeGreaterThan(5);
+    expect(gap).toBeLessThan(15);
+  });
+
+  it("puts the first flag's label below the second's, so the second's pole does not run over it", () => {
+    expect(bar.flags.map((f) => f.lane)).toEqual([1, 0]);
+    expect(polesOverLabels(bar)).toEqual([]);
+  });
+});
+
+describe("a stop that closed, before one still open for more than 7 days (run #19's history, its last stop left open)", () => {
+  const real = issues.find((i) => i.number === 19)!;
+  // Everything up to the second `escalated`, which now never comes off.
+  const open: RecordedIssue = { ...real, state: "OPEN", closedAt: null, timelineItems: { nodes: real.timelineItems.nodes.slice(0, 8) } };
+  const bar = workBar(project(open, at), at);
+
+  it("paints only the open stop grey, with its date; the closed one keeps its colour and its length", () => {
+    expect(bar.flags.map((f) => [f.kind, f.label])).toEqual([
+      ["stopped", "2 min"],
+      ["parked", "parked since 21 Oct"],
+    ]);
   });
 });

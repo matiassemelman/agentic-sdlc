@@ -19,7 +19,7 @@ export function runEvents(run: RunView): RunEvent[] {
     for (const wait of cell.waits) {
       events.push({ at: wait.from, text: "stopped for a person", anchor: null });
       // A run closed while it was stopped has its wait end with the run, not with a person.
-      if (wait.to !== null && wait.to !== cell.span.to) events.push({ at: wait.to, text: "resumed", anchor: null });
+      if (wait.to !== null && wait.to !== run.closedAt) events.push({ at: wait.to, text: "resumed", anchor: null });
     }
   }
   const last = run.cells.filter((cell) => cell.state !== "not-reached").at(-1);

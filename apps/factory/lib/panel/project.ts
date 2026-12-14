@@ -13,6 +13,7 @@ export type RunView = {
   title: string;
   url: string;
   open: boolean;
+  closedAt: string | null; // when the run closed, from the history
   outcome: Outcome | null;
   cells: Cell[];
 };
@@ -146,6 +147,7 @@ export function project(issue: RecordedIssue, now: Date): RunView {
     title: card ? issue.title.slice(card[0].length) : issue.title,
     url: `${REPO_URL}/issues/${issue.number}`,
     open,
+    closedAt,
     outcome,
     cells,
   };

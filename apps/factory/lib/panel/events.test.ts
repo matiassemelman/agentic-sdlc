@@ -59,3 +59,26 @@ describe("a run closed while it was stopped", () => {
     expect(runEvents(project(issue, at)).map((e) => e.text)).toEqual(["entered Build", "stopped for a person", "failed"]);
   });
 });
+
+describe("a stop that ends the second the next station is entered", () => {
+  const nodes: RecordedEvent[] = [
+    { __typename: "LabeledEvent", createdAt: "2026-12-01T10:00:00Z", label: { name: "station:build" } },
+    { __typename: "LabeledEvent", createdAt: "2026-12-01T10:05:00Z", label: { name: "escalated" } },
+    { __typename: "UnlabeledEvent", createdAt: "2026-12-01T10:30:00Z", label: { name: "escalated" } },
+    { __typename: "LabeledEvent", createdAt: "2026-12-01T10:30:00Z", label: { name: "station:gates" } },
+    { __typename: "UnlabeledEvent", createdAt: "2026-12-01T10:30:01Z", label: { name: "station:build" } },
+  ];
+  const issue = (extra: RecordedEvent[]): RecordedIssue => ({ number: 97, title: "A made-up run", state: "OPEN", createdAt: nodes[0].createdAt, closedAt: null, timelineItems: { nodes: [...nodes, ...extra] } });
+
+  it("still says it resumed, while the run is open", () => {
+    expect(runEvents(project(issue([]), at)).map((e) => e.text)).toEqual(["entered Build", "stopped for a person", "resumed", "entered Gates"]);
+  });
+
+  it("still says it resumed, when the run closes later", () => {
+    const closed = issue([
+      { __typename: "LabeledEvent", createdAt: "2026-12-01T10:40:00Z", label: { name: "outcome:failed" } },
+      { __typename: "ClosedEvent", createdAt: "2026-12-01T10:40:01Z" },
+    ]);
+    expect(runEvents(project(closed, at)).map((e) => e.text)).toEqual(["entered Build", "stopped for a person", "resumed", "entered Gates", "failed"]);
+  });
+});
