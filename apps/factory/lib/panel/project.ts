@@ -156,6 +156,11 @@ export function sortRuns(runs: RunView[]): RunView[] {
   return [...runs].sort((a, b) => Number(b.open) - Number(a.open) || b.number - a.number);
 }
 
+// The run a path segment names. Only a plain number counts: "019", "1e1" and "0x13" are not run #19.
+export function findRun(runs: RunView[], segment: string): RunView | undefined {
+  return /^[1-9]\d*$/.test(segment) ? runs.find((run) => run.number === Number(segment)) : undefined;
+}
+
 // The word the grid's Result column shows.
 export function resultOf(run: RunView): "Merged" | "Failed" | "Rejected" | "Cut" | "Parked" | "Waiting" | "Running" {
   if (run.outcome === "merged") return "Merged";

@@ -42,7 +42,7 @@ The page shows names, numbers and times only (D5 of the epic). It fetches no com
 
 ## Progress
 
-- [ ] Built and committed on `panel/stage-003-004`
+- [x] Built and committed on `panel/stage-003-004`
 - [ ] Reviewed by a different agent
 - [ ] Pull request open, preview checked
 - [ ] Merged by Matias, relay check on production

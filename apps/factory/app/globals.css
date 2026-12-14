@@ -211,6 +211,228 @@ tbody th {
   display: none;
 }
 
+.row-link,
+.cell-link {
+  text-decoration: none;
+}
+
+.row-link {
+  display: block;
+}
+
+.row-link .title {
+  text-decoration: underline;
+  text-decoration-color: var(--rule);
+  text-underline-offset: 3px;
+}
+
+.row-link:hover .title,
+.cell-link:hover .label {
+  text-decoration-color: currentColor;
+}
+
+.cell-link {
+  display: block;
+}
+
+.cell-link:hover .label {
+  text-decoration: underline;
+}
+
+/* The run page. */
+.back {
+  margin: 0 0 0.5rem;
+}
+
+.back a,
+.run-meta a {
+  display: inline-block;
+  padding: 0.4rem 0;
+}
+
+.run h1 {
+  overflow-wrap: anywhere;
+}
+
+.run-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 1.25rem;
+  margin: 0.25rem 0 1.5rem;
+}
+
+.work,
+.events-section {
+  margin: 0 0 1rem;
+  padding: 1rem 1.25rem;
+  background: var(--table);
+  border: 1px solid var(--rule);
+}
+
+.run h2 {
+  margin: 0;
+  font-family: var(--font-barlow-condensed), system-ui, sans-serif;
+  font-size: 1.35rem;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+}
+
+/* The bar is 2.5rem tall. Each flag's label sits in a row of 1.5rem under it; a flag whose label would meet another one goes down a row (--lane). */
+.bar-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.5rem;
+  margin: 1.5rem 0 calc(var(--lanes) * 1.5rem + 0.75rem);
+}
+
+.bar-row > .shape {
+  margin-top: calc(1.25rem - 8px);
+}
+
+.bar {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+  height: 2.5rem;
+  background: var(--rule);
+}
+
+.block {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  overflow: hidden;
+  background: var(--text);
+  border-right: 1px solid var(--table);
+  color: #fff;
+  font-size: 0.85rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.block-label {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+.pole {
+  position: absolute;
+  z-index: 1;
+  top: -0.5rem;
+  width: 5px;
+  height: calc(0.5rem + 2.5rem + var(--lane) * 1.5rem + 0.8rem);
+  margin-left: -2.5px;
+  background: var(--waiting);
+  border: 1px solid var(--text);
+}
+
+.pole.parked {
+  background: var(--small);
+}
+
+.pennant,
+.swatch {
+  width: 14px;
+  height: 10px;
+  border: 1px solid var(--text);
+}
+
+.pennant {
+  position: absolute;
+  z-index: 1;
+  top: -0.5rem;
+}
+
+.pennant.start {
+  margin-left: 3px;
+}
+
+.pennant.end {
+  margin-left: -17px;
+}
+
+.pennant.stopped,
+.pennant.waiting,
+.swatch.stopped {
+  background: repeating-linear-gradient(135deg, var(--waiting) 0 3px, var(--text) 3px 6px);
+}
+
+.pennant.parked,
+.swatch.parked {
+  background: repeating-linear-gradient(135deg, var(--small) 0 3px, #bfc6cb 3px 6px);
+}
+
+.flag-label {
+  position: absolute;
+  z-index: 2;
+  top: calc(2.5rem + var(--lane) * 1.5rem + 0.1rem);
+  padding: 0 3px;
+  background: var(--table);
+  font-size: 0.85rem;
+  font-weight: 600;
+  line-height: 1.4rem;
+  white-space: nowrap;
+}
+
+.flag-label.start {
+  transform: translateX(6px);
+}
+
+.flag-label.end {
+  transform: translateX(calc(-100% - 6px));
+}
+
+.flag-label.parked {
+  color: var(--small);
+}
+
+.key {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1.25rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.swatch {
+  display: inline-block;
+  margin-right: 0.4rem;
+}
+
+.block-swatch {
+  background: var(--text);
+}
+
+.events {
+  margin: 0.5rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.events li {
+  display: grid;
+  grid-template-columns: 14rem minmax(0, 1fr);
+  gap: 0 1rem;
+  padding: 0.5rem 0.25rem;
+  border-bottom: 1px solid var(--rule);
+}
+
+.events li:last-child {
+  border-bottom: 0;
+}
+
+.events li:target {
+  outline: 2px solid var(--running);
+}
+
+.when,
+.zone {
+  color: var(--small);
+}
+
 /* The phone: each run is a block, not a table row. A station shows its shape only; the shape keeps its name. */
 @media (max-width: 759px) {
   .panel {
@@ -261,6 +483,14 @@ tbody th {
     min-height: 44px;
   }
 
+  .row-link {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    min-width: 0;
+    min-height: 44px;
+  }
+
   .title {
     flex: 1;
     min-width: 0;
@@ -269,17 +499,18 @@ tbody th {
     white-space: nowrap;
   }
 
-  .run-link {
+  .run-no {
     flex: none;
-    display: flex;
-    align-items: center;
-    min-height: 44px;
     padding-left: 0.75rem;
     white-space: nowrap;
   }
 
   td.station {
     position: relative;
+  }
+
+  .cell-link {
+    padding: 0.4rem 0;
   }
 
   .station .label,
@@ -299,5 +530,14 @@ tbody th {
 
   td.result {
     padding-left: 0.5rem;
+  }
+
+  .work,
+  .events-section {
+    padding: 0.75rem;
+  }
+
+  .events li {
+    grid-template-columns: minmax(0, 1fr);
   }
 }

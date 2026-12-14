@@ -14,3 +14,22 @@ export function formatDate(iso: string, options: { year?: boolean } = {}): strin
   const day = `${date.getUTCDate()} ${MONTHS[date.getUTCMonth()]}`;
   return options.year ? `${day} ${date.getUTCFullYear()}` : day;
 }
+
+// An exact time for the run page: "21 Oct 2026, 01:36:38" and the zone's short name ("UTC", "GMT-3").
+// The server asks for UTC; the browser asks for the viewer's zone.
+export function formatDateTime(iso: string, timeZone = "UTC"): { text: string; zone: string } {
+  const parts = new Intl.DateTimeFormat("en-GB", {
+    timeZone,
+    year: "numeric",
+    month: "numeric",
+    day: "numeric",
+    hour: "2-digit",
+    minute: "2-digit",
+    second: "2-digit",
+    hourCycle: "h23",
+    timeZoneName: "short",
+  }).formatToParts(new Date(iso));
+  const part = (type: Intl.DateTimeFormatPartTypes) => parts.find((p) => p.type === type)?.value ?? "";
+  const date = `${Number(part("day"))} ${MONTHS[Number(part("month")) - 1]} ${part("year")}`;
+  return { text: `${date}, ${part("hour")}:${part("minute")}:${part("second")}`, zone: part("timeZoneName") };
+}

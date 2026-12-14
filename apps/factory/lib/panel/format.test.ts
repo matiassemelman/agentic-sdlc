@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { formatDate, formatDuration } from "./format";
+import { formatDate, formatDateTime, formatDuration } from "./format";
 
 describe("formatDuration", () => {
   it("writes seconds under 90 s", () => {
@@ -39,5 +39,19 @@ describe("formatDate", () => {
 
   it("adds the year on request", () => {
     expect(formatDate("2026-12-14T18:38:29Z", { year: true })).toBe("14 Dec 2026");
+  });
+});
+
+describe("formatDateTime", () => {
+  it("writes the time in UTC and says UTC unless a zone is asked for", () => {
+    expect(formatDateTime("2026-10-21T01:36:38Z")).toEqual({ text: "21 Oct 2026, 01:36:38", zone: "UTC" });
+  });
+
+  it("writes midnight as 00, not 24", () => {
+    expect(formatDateTime("2026-12-31T00:05:09Z").text).toBe("31 Dec 2026, 00:05:09");
+  });
+
+  it("writes the viewer's zone, with the day it falls on there", () => {
+    expect(formatDateTime("2026-10-21T01:36:38Z", "America/Argentina/Buenos_Aires")).toEqual({ text: "20 Oct 2026, 22:36:38", zone: "GMT-3" });
   });
 });
