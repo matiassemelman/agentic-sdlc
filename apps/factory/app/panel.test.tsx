@@ -11,7 +11,7 @@ const recordedRuns = () => sortRuns(issues.map((issue) => project(issue, now)));
 // `count` runs: the recorded ones, over and over, with their own numbers.
 const manyRuns = (count: number): RunView[] => Array.from({ length: count }, (_, i) => ({ ...recordedRuns()[i % 11], number: 1000 - i }));
 
-const render = (runs: RunView[], showAll = false) => renderToStaticMarkup(<Panel runs={runs} now={now} showAll={showAll} />);
+const render = (runs: RunView[], showAll = false) => renderToStaticMarkup(<Panel read={{ runs, at: now, now, notice: null }} showAll={showAll} />);
 const rows = (html: string) => (html.match(/<tbody>[\s\S]*<\/tbody>/)?.[0].match(/<tr>/g) ?? []).length;
 
 describe("the panel page", () => {
@@ -84,5 +84,32 @@ describe("the panel page", () => {
     const html = render(recordedRuns());
     expect(html).toContain("Spec approval<small>a person</small>");
     expect(html).toContain("Not needed, the run went on without it");
+  });
+
+  it("says how old its data is, in plain words, and no longer says it is a recording", () => {
+    const html = renderToStaticMarkup(<Panel read={{ runs: recordedRuns(), at: now, now: new Date(now.getTime() + 4000), notice: null }} showAll />);
+    expect(html).toContain('<p class="updated">Updated 4 s ago</p>');
+    expect(html).not.toContain("Recorded from GitHub");
+    expect(html).not.toContain('class="notice"');
+  });
+
+  it("shows the notice above the grid and still shows the runs", () => {
+    const notice = "The latest read from GitHub did not go through. These runs are from 38 s ago.";
+    const html = renderToStaticMarkup(<Panel read={{ runs: recordedRuns(), at: now, now: new Date(now.getTime() + 38000), notice }} showAll />);
+    expect(html).toContain(`<p class="notice" role="status">${notice}</p>`);
+    expect(html.indexOf("notice")).toBeLessThan(html.indexOf("<table"));
+    expect(rows(html)).toBe(11);
+    expect(html).toContain("Updated 38 s ago");
+  });
+
+  it("with no good answer shows the notice and an empty grid, and claims neither an idle line nor 'No runs yet.'", () => {
+    const notice = "No read from GitHub has gone through yet, so no runs are shown.";
+    const html = renderToStaticMarkup(<Panel read={{ runs: [], at: null, now, notice }} showAll={false} />);
+    expect(html).toContain(notice);
+    expect(html).toContain("<table");
+    expect(rows(html)).toBe(0);
+    expect(html).not.toContain("The line is idle");
+    expect(html).not.toContain("No runs yet.");
+    expect(html).not.toContain("Updated");
   });
 });

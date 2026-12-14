@@ -1,13 +1,18 @@
 import { renderToStaticMarkup } from "react-dom/server";
-import { describe, expect, it } from "vitest";
-import { readRecorded } from "../lib/panel/recorded";
+import { beforeEach, describe, expect, it, vi } from "vitest";
+import { recordedRead } from "../lib/panel/recorded";
 import { findRun } from "../lib/panel/project";
+import { readPanel, type PanelRead } from "../lib/panel/source";
 import { Panel } from "./panel";
 import { RunDetail } from "./run";
 import RunPage from "./runs/[number]/page";
 
-const { runs, now } = readRecorded();
-const page = (number: number) => renderToStaticMarkup(<RunDetail run={findRun(runs, String(number))!} now={now} />);
+// The page reads the panel's source; these tests give it a read of their own, and the source's own tests use a fake `fetch`.
+vi.mock("../lib/panel/source", () => ({ readPanel: vi.fn() }));
+
+const { runs } = recordedRead();
+const read = recordedRead();
+const page = (number: number, of: PanelRead = read) => renderToStaticMarkup(<RunDetail run={findRun(of.runs, String(number))!} read={of} />);
 const text = (html: string) => html.replace(/<[^>]+>/g, " ").replace(/\s+/g, " ");
 
 describe("the run page of #19", () => {
@@ -46,8 +51,15 @@ describe("the run page of #19", () => {
     }
   });
 
-  it("states what it is: recorded, not live", () => {
-    expect(text(html)).toContain("Recorded from GitHub on 14 Dec 2026, not live yet.");
+  it("says how old its data is", () => {
+    expect(text(page(19, recordedRead(4)))).toContain("Updated 4 s ago");
+    expect(text(html)).not.toContain("Recorded from GitHub");
+  });
+
+  it("has no notice when the read is whole, and shows it when a read failed", () => {
+    expect(html).not.toContain('class="notice"');
+    const failed = { ...recordedRead(38), notice: "The latest read from GitHub did not go through. These runs are from 38 s ago." };
+    expect(text(page(19, failed))).toContain("These runs are from 38 s ago.");
   });
 });
 
@@ -69,7 +81,7 @@ describe("the run page of the others", () => {
 });
 
 describe("the grid and the run page", () => {
-  const grid = renderToStaticMarkup(<Panel runs={runs} now={now} showAll />);
+  const grid = renderToStaticMarkup(<Panel read={read} showAll />);
 
   it("link each row to its run", () => {
     for (const run of runs) expect(grid).toContain(`href="/runs/${run.number}"`);
@@ -91,11 +103,26 @@ describe("the grid and the run page", () => {
 });
 
 describe("a number that is not a run", () => {
+  const noAnswer: PanelRead = { runs: [], at: null, now: read.now, notice: "No read from GitHub has gone through yet, so no runs are shown." };
+  beforeEach(() => vi.mocked(readPanel).mockResolvedValue(read));
+
   it.each(["999", "abc", "019", "0"])("/runs/%s is the 404 page", async (number) => {
     await expect(RunPage({ params: Promise.resolve({ number }) })).rejects.toMatchObject({ digest: "NEXT_HTTP_ERROR_FALLBACK;404" });
   });
 
   it("/runs/19 is not", async () => {
     await expect(RunPage({ params: Promise.resolve({ number: "19" }) })).resolves.toBeTruthy();
+  });
+
+  it("with no good answer, a run number gets the notice and not a 404", async () => {
+    vi.mocked(readPanel).mockResolvedValue(noAnswer);
+    const html = renderToStaticMarkup(await RunPage({ params: Promise.resolve({ number: "19" }) }));
+    expect(text(html)).toContain("Run #19");
+    expect(text(html)).toContain("No read from GitHub has gone through yet");
+  });
+
+  it("with no good answer, a segment that is not a number is still a 404", async () => {
+    vi.mocked(readPanel).mockResolvedValue(noAnswer);
+    await expect(RunPage({ params: Promise.resolve({ number: "abc" }) })).rejects.toMatchObject({ digest: "NEXT_HTTP_ERROR_FALLBACK;404" });
   });
 });

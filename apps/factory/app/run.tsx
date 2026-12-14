@@ -2,11 +2,12 @@ import Link from "next/link";
 import type { CSSProperties } from "react";
 import { STATION_NAMES } from "../lib/panel/band";
 import { runEvents } from "../lib/panel/events";
-import { formatDate, formatDuration } from "../lib/panel/format";
+import { formatDuration } from "../lib/panel/format";
 import type { RunView } from "../lib/panel/project";
+import type { PanelRead } from "../lib/panel/source";
 import { workBar, type Flag } from "../lib/panel/workbar";
 import { LocalTime } from "./local-time";
-import { RESULT_STATE, TEXT_CLASS } from "./panel";
+import { Notice, RESULT_STATE, TEXT_CLASS, Updated } from "./panel";
 import { Shape } from "./shapes";
 
 // A flag is three pieces on the bar: its pole, its pennant and its label, placed by the layout in `lib/panel/workbar.ts`.
@@ -23,7 +24,23 @@ function FlagView({ flag }: { flag: Flag }) {
   );
 }
 
-export function RunDetail({ run, now }: { run: RunView; now: Date }) {
+// A run page with nothing to show: no read from GitHub has gone through, so the panel cannot say the run exists or not.
+export function RunUnknown({ number, read }: { number: string; read: PanelRead }) {
+  return (
+    <main className="panel run">
+      <p className="back">
+        <Link href="/" prefetch={false}>
+          All runs
+        </Link>
+      </p>
+      <h1>Run #{number}</h1>
+      <Notice read={read} />
+    </main>
+  );
+}
+
+export function RunDetail({ run, read }: { run: RunView; read: PanelRead }) {
+  const now = read.at ?? read.now; // the clock of the read, as for the grid
   const bar = workBar(run, now);
   const events = runEvents(run);
   const state = RESULT_STATE[bar.result];
@@ -36,6 +53,7 @@ export function RunDetail({ run, now }: { run: RunView; now: Date }) {
           All runs
         </Link>
       </p>
+      <Notice read={read} />
       <h1>
         {run.card ? <span className="card">{run.card} </span> : null}
         {run.title}
@@ -110,7 +128,7 @@ export function RunDetail({ run, now }: { run: RunView; now: Date }) {
           ))}
         </ol>
       </section>
-      <p className="recorded">Recorded from GitHub on {formatDate(now.toISOString(), { year: true })}, not live yet.</p>
+      <Updated read={read} />
     </main>
   );
 }

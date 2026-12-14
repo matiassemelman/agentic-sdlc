@@ -1,9 +1,11 @@
-import { readRecorded } from "../lib/panel/recorded";
+import { readPanel } from "../lib/panel/source";
 import { Panel } from "./panel";
 
-// `?all=1` is the "Show more" link: it works without JavaScript. Reading it makes the page render on demand.
+// Rendered on every request: the build never reads GitHub (STAGE-003-002).
+export const dynamic = "force-dynamic";
+
+// `?all=1` is the "Show more" link: it works without JavaScript.
 export default async function Home({ searchParams }: { searchParams: Promise<{ [key: string]: string | string[] | undefined }> }) {
   const { all } = await searchParams;
-  const { runs, now } = readRecorded();
-  return <Panel runs={runs} now={now} showAll={all === "1"} />;
+  return <Panel read={await readPanel()} showAll={all === "1"} />;
 }
