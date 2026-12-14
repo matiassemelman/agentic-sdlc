@@ -39,7 +39,7 @@ type RunView = {
 ## The grid
 
 - **Order:** open runs first, then by run number, newest first.
-- **Columns:** Run, Spec, Spec review, Build, Gates, Merge, Result. Under each station's name, who does it: agent, a person, agent, CI, the Maintainer.
+- **Columns:** Run, Spec, Spec approval (named "Spec review" until STAGE-003-007), Build, Gates, Merge, Result. Under each station's name, who does it: agent, a person, agent, CI, the Maintainer.
 - **Run cell:** the card key in bold and the title; under them "run #41". A run with no card shows "run #7, no card".
 - **Station cell:** the state's shape and the time. A factory station that stopped for a person adds a count under it, "stopped twice for a person", with no sum of the waits. A parked cell reads "since 21 Oct" and "parked".
 - **Result:** Merged, Failed, Rejected, Cut, Parked, Waiting or Running, in words.

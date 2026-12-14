@@ -104,7 +104,7 @@ describe("the work bar of run #8, cut in build", () => {
     expect(bar.result).toBe("Cut");
   });
 
-  it("has no width for the 4.9 h at Spec review: a stop is not work", () => {
+  it("has no width for the 4.9 h at Spec approval: a stop is not work", () => {
     expect(bar.totalSeconds).toBe(25 + 1563);
     expect(bar.flags).toHaveLength(1);
     expect(bar.flags[0]).toMatchObject({ station: "spec-approval", kind: "stopped", label: "4.9 h" });

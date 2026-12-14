@@ -129,6 +129,10 @@ tbody th {
   color: var(--running);
 }
 
+.muted-text {
+  color: var(--small);
+}
+
 .legend {
   display: flex;
   flex-wrap: wrap;
@@ -144,9 +148,17 @@ tbody th {
   gap: 0.4rem;
 }
 
-.recorded {
+.updated {
   margin: 1rem 0 0;
   color: var(--small);
+}
+
+.notice {
+  margin: 0 0 1rem;
+  padding: 0.75rem 1rem;
+  background: var(--table);
+  border: 1px solid var(--rule);
+  border-left-width: 4px;
 }
 
 .sr-only {

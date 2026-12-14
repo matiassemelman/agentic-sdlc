@@ -2,7 +2,7 @@
 // The axis is the minutes the factory worked. A flag is a stop for a person: it sits on the axis but has no width.
 import { STATION_NAMES } from "./band";
 import { formatDate, formatDuration } from "./format";
-import { PERSON_STATIONS, resultOf, type RunView, type Span, type Station } from "./project";
+import { PERSON_STATIONS, reached, resultOf, type RunView, type Span, type Station } from "./project";
 
 // A block never gets narrower than this share of the bar, so a station of 22 s inside a run of 64 min is still there to see.
 export const MIN_BLOCK_PERCENT = 3;
@@ -102,7 +102,7 @@ export function place(raw: RawFlag[]): Flag[] {
 
 export function workBar(run: RunView, now: Date): WorkBar {
   const clock = now.getTime();
-  const worked = run.cells.filter((cell) => cell.state !== "not-reached" && !PERSON_STATIONS.includes(cell.station));
+  const worked = run.cells.filter((cell) => reached(cell) && !PERSON_STATIONS.includes(cell.station));
   const percent = widths(worked.map((cell) => cell.workedSeconds ?? 0));
   let edge = 0;
   const blocks: Block[] = worked.map((cell, i) => {
@@ -114,7 +114,7 @@ export function workBar(run: RunView, now: Date): WorkBar {
   const raw: RawFlag[] = [];
   let right = 0; // where the last block so far ends: a person's station stops the run there
   for (const cell of run.cells) {
-    if (cell.state === "not-reached" || cell.span === null) continue;
+    if (!reached(cell) || cell.span === null) continue;
     const block = blocks.find((b) => b.station === cell.station);
     if (block === undefined) {
       // A station where a person decides: the whole station is one stop.

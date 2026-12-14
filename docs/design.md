@@ -21,7 +21,7 @@ Agreed with Matias on 2026-10-15. Revised on 2026-10-20: people on the loop, not
 
 Gate effectiveness is measured, not assumed: an "inject a bug" switch plants known defects, and each gate reports what it caught (precision and recall, as Uber measures uReview).
 
-The panel shows, per station: duration, tokens, USD and cache share; at the end: total cost, total time and the share spent waiting for a person, plus the context-graph subgraph the run touched.
+The panel shows, per station: duration, tokens, USD and cache share; at the end: total cost and the time the factory worked (a wait for a person is never summed: it measures the calendar, not the factory), plus the context-graph subgraph the run touched.
 
 ## Tickets (hotel app "Hotel Mirador", fictional, no real brand, no database)
 
@@ -37,7 +37,7 @@ Rooms come from a JSON file in the repo.
 - Orchestration: GitHub Actions + `anthropics/claude-code-action` with Matias's own API key (subscription credentials may not serve other users). Single-shot stations call the Messages API directly.
 - People watch the board and answer escalations there: a Jira kanban whose eight columns are the stations and queues (`Backlog → Ready → Spec → Spec review → Build → Gates → Merge → Done`). Spec review holds only a spec the spec gate escalates. Triage and Acceptance were dropped on 2026-10-21: nothing used them; Triage comes back with the tickets a guest writes (STAGE-001-013). The factory works on GitHub: each run is an issue whose labels and comments are its record. Each side writes only its own data.
 - From the board to GitHub: a signed Jira webhook → a relay in `apps/factory` (Vercel) → the `Board` workflow (`workflow_dispatch`). The workflow reads the board and GitHub and brings them into line (reconciliation), so a lost, repeated or forged message changes nothing. No Jira automation: Free allows 150 steps a month.
-- The panel (v1) reads GitHub through one server route cached for 5 s, shared by every viewer.
+- The panel (v1) reads GitHub on the server with one GraphQL query per refresh, cached in memory for 5 s and shared by every viewer; there is no route of its own, and the build never calls GitHub.
 - Context: `AGENTS.md` (tool-agnostic; Cursor, Copilot and Gemini read it too), skills versioned in the repo (`write-spec`, `implement-ticket`, `verify`), specs and ADRs as memory.
 - Context graph: code (files, exports, imports, tests) plus delivery artifacts (ticket → spec → criterion → test → PR → run → deploy, ADRs). Built deterministically in CI on every merge to `main`, stored as versioned JSON, queried by the agent through a CLI (`graph query …`), not MCP. At this scale it does not pay for itself; the benchmark measures that honestly.
 - Design: the hotel site follows the taste skill v2 (`.claude/skills/design-taste-frontend`). That skill is for public pages, not dashboards, so the panel does not use it. The build agent follows the hotel's existing tokens; it does not run the taste skill per ticket.

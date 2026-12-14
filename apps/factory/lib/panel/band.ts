@@ -1,10 +1,10 @@
 // The band on top of the panel: a pure function from the runs and a clock to its headline, its colour and its list (STAGE-003-003).
 import { formatDate, formatDuration } from "./format";
-import { PERSON_STATIONS, resultOf, type Cell, type RunView, type Station } from "./project";
+import { PERSON_STATIONS, reached, resultOf, type Cell, type RunView, type Station } from "./project";
 
 export const STATION_NAMES: Record<Station, string> = {
   spec: "Spec",
-  "spec-approval": "Spec review",
+  "spec-approval": "Spec approval",
   build: "Build",
   gates: "Gates",
   maintainer: "Merge",
@@ -24,7 +24,7 @@ export type Band = { kind: BandKind; headline: string; background: string; text:
 const runs = (count: number) => `${count} ${count === 1 ? "run" : "runs"}`;
 
 // Where the run is now: the last station it reached.
-const currentCell = (run: RunView): Cell | undefined => run.cells.filter((cell) => cell.state !== "not-reached").at(-1);
+const currentCell = (run: RunView): Cell | undefined => run.cells.filter(reached).at(-1);
 
 // When the run's current wait began: a person's station waits from its start, a station of the factory from `escalated`.
 // A waiting or parked cell always has one; a running cell has none.

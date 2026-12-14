@@ -1,0 +1,402 @@
+{
+ "8": {
+  "bar": {
+   "totalSeconds": 1588,
+   "blocks": [
+    {
+     "station": "spec",
+     "seconds": 25,
+     "left": 0,
+     "width": 3,
+     "label": null,
+     "labelAt": 0,
+     "labelPx": null
+    },
+    {
+     "station": "build",
+     "seconds": 1563,
+     "left": 3,
+     "width": 97,
+     "label": "build 26 min",
+     "labelAt": 2.0618556701030926,
+     "labelPx": {
+      "from": 15,
+      "to": 99
+     }
+    }
+   ],
+   "flags": [
+    {
+     "station": "spec-approval",
+     "kind": "stopped",
+     "at": 3,
+     "seconds": 17607,
+     "label": "4.9 h",
+     "lane": 0,
+     "anchor": "start",
+     "labelPx": {
+      "from": 15,
+      "to": 56
+     }
+    }
+   ],
+   "lanes": 1,
+   "result": "Cut"
+  },
+  "events": [
+   {
+    "at": "2026-10-20T17:02:17Z",
+    "text": "entered Spec",
+    "anchor": "spec"
+   },
+   {
+    "at": "2026-10-20T17:02:42Z",
+    "text": "stopped for a person at Spec approval",
+    "anchor": "spec-approval"
+   },
+   {
+    "at": "2026-10-20T21:56:09Z",
+    "text": "entered Build",
+    "anchor": "build"
+   },
+   {
+    "at": "2026-10-20T22:22:12Z",
+    "text": "cut",
+    "anchor": null
+   }
+  ]
+ },
+ "19": {
+  "bar": {
+   "totalSeconds": 3858,
+   "blocks": [
+    {
+     "station": "spec",
+     "seconds": 22,
+     "left": 0,
+     "width": 3,
+     "label": null,
+     "labelAt": 0,
+     "labelPx": null
+    },
+    {
+     "station": "build",
+     "seconds": 3769,
+     "left": 3,
+     "width": 94,
+     "label": "build 63 min",
+     "labelAt": 33.93266080699397,
+     "labelPx": {
+      "from": 104.69010347572299,
+      "to": 188.690103475723
+     }
+    },
+    {
+     "station": "gates",
+     "seconds": 67,
+     "left": 97,
+     "width": 3,
+     "label": null,
+     "labelAt": 0,
+     "labelPx": null
+    }
+   ],
+   "flags": [
+    {
+     "station": "build",
+     "kind": "stopped",
+     "at": 4.646059962854869,
+     "seconds": 134,
+     "label": "2 min",
+     "lane": 0,
+     "anchor": "start",
+     "labelPx": {
+      "from": 19.938179888564605,
+      "to": 60.938179888564605
+     }
+    },
+    {
+     "station": "build",
+     "kind": "stopped",
+     "at": 32.23003449190767,
+     "seconds": 36316,
+     "label": "10.1 h",
+     "lane": 0,
+     "anchor": "start",
+     "labelPx": {
+      "from": 102.69010347572299,
+      "to": 150.690103475723
+     }
+    },
+    {
+     "station": "maintainer",
+     "kind": "stopped",
+     "at": 100,
+     "seconds": 257,
+     "label": "4 min",
+     "lane": 0,
+     "anchor": "end",
+     "labelPx": {
+      "from": 253,
+      "to": 294
+     }
+    }
+   ],
+   "lanes": 1,
+   "result": "Merged"
+  },
+  "events": [
+   {
+    "at": "2026-10-21T01:36:38Z",
+    "text": "entered Spec",
+    "anchor": "spec"
+   },
+   {
+    "at": "2026-10-21T01:37:00Z",
+    "text": "entered Build",
+    "anchor": "build"
+   },
+   {
+    "at": "2026-10-21T01:38:06Z",
+    "text": "stopped for a person",
+    "anchor": null
+   },
+   {
+    "at": "2026-10-21T01:40:20Z",
+    "text": "resumed",
+    "anchor": null
+   },
+   {
+    "at": "2026-10-21T01:58:46Z",
+    "text": "stopped for a person",
+    "anchor": null
+   },
+   {
+    "at": "2026-10-21T12:04:02Z",
+    "text": "resumed",
+    "anchor": null
+   },
+   {
+    "at": "2026-10-21T12:47:19Z",
+    "text": "entered Gates",
+    "anchor": "gates"
+   },
+   {
+    "at": "2026-10-21T12:48:26Z",
+    "text": "stopped for a person at Merge",
+    "anchor": "maintainer"
+   },
+   {
+    "at": "2026-10-21T12:52:43Z",
+    "text": "merged",
+    "anchor": null
+   }
+  ]
+ },
+ "27": {
+  "bar": {
+   "totalSeconds": 1447,
+   "blocks": [
+    {
+     "station": "spec",
+     "seconds": 32,
+     "left": 0,
+     "width": 3,
+     "label": null,
+     "labelAt": 0,
+     "labelPx": null
+    },
+    {
+     "station": "build",
+     "seconds": 1356,
+     "left": 3,
+     "width": 92.95547703180212,
+     "label": "build 23 min",
+     "labelAt": 2.1515676793479916,
+     "labelPx": {
+      "from": 15,
+      "to": 99
+     }
+    },
+    {
+     "station": "gates",
+     "seconds": 59,
+     "left": 95.95547703180212,
+     "width": 4.04452296819788,
+     "label": null,
+     "labelAt": 0,
+     "labelPx": null
+    }
+   ],
+   "flags": [
+    {
+     "station": "build",
+     "kind": "stopped",
+     "at": 43.23957597173145,
+     "seconds": 315,
+     "label": "5 min",
+     "lane": 0,
+     "anchor": "start",
+     "labelPx": {
+      "from": 135.71872791519434,
+      "to": 176.71872791519434
+     }
+    },
+    {
+     "station": "build",
+     "kind": "stopped",
+     "at": 76.14416961130742,
+     "seconds": 74,
+     "label": "74 s",
+     "lane": 0,
+     "anchor": "start",
+     "labelPx": {
+      "from": 234.43250883392227,
+      "to": 268.43250883392227
+     }
+    },
+    {
+     "station": "maintainer",
+     "kind": "stopped",
+     "at": 100,
+     "seconds": 164,
+     "label": "3 min",
+     "lane": 1,
+     "anchor": "end",
+     "labelPx": {
+      "from": 253,
+      "to": 294
+     }
+    }
+   ],
+   "lanes": 2,
+   "result": "Failed"
+  },
+  "events": [
+   {
+    "at": "2026-10-21T12:58:28Z",
+    "text": "entered Spec",
+    "anchor": "spec"
+   },
+   {
+    "at": "2026-10-21T12:59:00Z",
+    "text": "entered Build",
+    "anchor": "build"
+   },
+   {
+    "at": "2026-10-21T13:08:47Z",
+    "text": "stopped for a person",
+    "anchor": null
+   },
+   {
+    "at": "2026-10-21T13:14:02Z",
+    "text": "resumed",
+    "anchor": null
+   },
+   {
+    "at": "2026-10-21T13:22:02Z",
+    "text": "stopped for a person",
+    "anchor": null
+   },
+   {
+    "at": "2026-10-21T13:23:16Z",
+    "text": "resumed",
+    "anchor": null
+   },
+   {
+    "at": "2026-10-21T13:28:05Z",
+    "text": "entered Gates",
+    "anchor": "gates"
+   },
+   {
+    "at": "2026-10-21T13:29:04Z",
+    "text": "stopped for a person at Merge",
+    "anchor": "maintainer"
+   },
+   {
+    "at": "2026-10-21T13:31:48Z",
+    "text": "failed",
+    "anchor": null
+   }
+  ]
+ },
+ "41": {
+  "bar": {
+   "totalSeconds": 673,
+   "blocks": [
+    {
+     "station": "spec",
+     "seconds": 23,
+     "left": 0,
+     "width": 3.4175334323922733,
+     "label": null,
+     "labelAt": 0,
+     "labelPx": null
+    },
+    {
+     "station": "build",
+     "seconds": 376,
+     "left": 3.4175334323922733,
+     "width": 55.86924219910847,
+     "label": "build 6 min",
+     "labelAt": 3.579787234042553,
+     "labelPx": {
+      "from": 16.25260029717682,
+      "to": 93.25260029717683
+     }
+    },
+    {
+     "station": "gates",
+     "seconds": 274,
+     "left": 59.286775631500745,
+     "width": 40.713224368499255,
+     "label": "gates 5 min",
+     "labelAt": 4.912408759124088,
+     "labelPx": {
+      "from": 183.86032689450224,
+      "to": 260.86032689450224
+     }
+    }
+   ],
+   "flags": [
+    {
+     "station": "maintainer",
+     "kind": "parked",
+     "at": 100,
+     "seconds": 4672409,
+     "label": "parked since 21 Oct",
+     "lane": 0,
+     "anchor": "end",
+     "labelPx": {
+      "from": 155,
+      "to": 294
+     }
+    }
+   ],
+   "lanes": 1,
+   "result": "Parked"
+  },
+  "events": [
+   {
+    "at": "2026-10-21T16:33:47Z",
+    "text": "entered Spec",
+    "anchor": "spec"
+   },
+   {
+    "at": "2026-10-21T16:34:10Z",
+    "text": "entered Build",
+    "anchor": "build"
+   },
+   {
+    "at": "2026-10-21T16:40:26Z",
+    "text": "entered Gates",
+    "anchor": "gates"
+   },
+   {
+    "at": "2026-10-21T16:45:00Z",
+    "text": "stopped for a person at Merge",
+    "anchor": "maintainer"
+   }
+  ]
+ }
+}

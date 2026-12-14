@@ -34,11 +34,11 @@ describe("the events of the other outcomes", () => {
     expect(eventsOf(41).some((e) => e.text === "merged")).toBe(false);
   });
 
-  it("run #8 was cut in build: it stops at Spec review, then enters Build and ends cut", () => {
-    expect(lines(8)).toEqual(["17:02:17 entered Spec", "17:02:42 stopped for a person at Spec review", "21:56:09 entered Build", "22:22:12 cut"]);
+  it("run #8 was cut in build: it stops at Spec approval, then enters Build and ends cut", () => {
+    expect(lines(8)).toEqual(["17:02:17 entered Spec", "17:02:42 stopped for a person at Spec approval", "21:56:09 entered Build", "22:22:12 cut"]);
   });
 
-  it("run #11 was rejected at Spec review", () => {
+  it("run #11 was rejected at Spec approval", () => {
     expect(lines(11).at(-1)).toBe("23:06:31 rejected");
   });
 

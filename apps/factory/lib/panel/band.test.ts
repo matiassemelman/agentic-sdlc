@@ -37,7 +37,7 @@ describe("the band", () => {
   it("waiting wins over running: amber, with each run's card, title, station and how long", () => {
     const result = band([runningRun(2), waitingRun(1)], after(1200));
     expect(result).toMatchObject({ kind: "waiting", headline: "1 run waits for a person", background: "#F2A900", text: "#16202A", summary: null });
-    expect(result.runs).toEqual([{ number: 1, card: "KAN-1", title: "Run 1", station: "Spec review", how: "waiting 20 min" }]);
+    expect(result.runs).toEqual([{ number: 1, card: "KAN-1", title: "Run 1", station: "Spec approval", how: "waiting 20 min" }]);
   });
 
   it("counts the runs that wait", () => {
@@ -55,7 +55,7 @@ describe("the band", () => {
     const result = band([parkedRun(1, "spec-approval")], after(20 * 24 * 3600));
     expect(result.kind).toBe("idle");
     expect(result.background).not.toBe(BAND_COLOURS.waiting.background);
-    expect(result.summary).toBe("1 run parked at Spec review since 1 Dec");
+    expect(result.summary).toBe("1 run parked at Spec approval since 1 Dec");
   });
 
   it("a wait inside a station of the factory counts: `escalated` makes the run wait, a week later it is parked", () => {

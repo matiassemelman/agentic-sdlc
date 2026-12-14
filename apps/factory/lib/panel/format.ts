@@ -7,6 +7,11 @@ export function formatDuration(seconds: number): string {
   return `${Math.round(seconds / 86400)} d`;
 }
 
+// The line that says how old the page's data is: "Updated 4 s ago".
+export function updatedAgo(seconds: number): string {
+  return seconds < 1 ? "Updated just now" : `Updated ${formatDuration(seconds)} ago`;
+}
+
 const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
 
 export function formatDate(iso: string, options: { year?: boolean } = {}): string {

@@ -39,6 +39,14 @@ describe("contrast (WCAG AA: 4.5 for text)", () => {
     expect(ratio(token(text), token(background))).toBeGreaterThanOrEqual(4.5);
   });
 
+  // The text of a station the run did not need takes the colour of `.muted-text`, on the table and in the legend on the page.
+  it("the text of a not-needed station", () => {
+    const found = /\.muted-text\s*{\s*color:\s*var\(--([a-z-]+)\);/.exec(css);
+    if (!found) throw new Error(".muted-text is not in globals.css");
+    expect(ratio(token(found[1]), token("table"))).toBeGreaterThanOrEqual(4.5);
+    expect(ratio(token(found[1]), token("page"))).toBeGreaterThanOrEqual(4.5);
+  });
+
   it("measures the ratio the way WCAG does: black on white is 21", () => {
     expect(ratio("#000000", "#ffffff")).toBeCloseTo(21, 5);
   });
