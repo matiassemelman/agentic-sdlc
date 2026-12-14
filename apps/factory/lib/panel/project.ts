@@ -2,7 +2,7 @@
 // It reads nothing else, so a test can set any clock.
 
 export type Station = "spec" | "spec-approval" | "build" | "gates" | "maintainer";
-export type CellState = "not-reached" | "running" | "passed" | "waiting" | "parked" | "failed" | "rejected" | "cut";
+export type CellState = "not-reached" | "not-needed" | "running" | "passed" | "waiting" | "parked" | "failed" | "rejected" | "cut";
 export type Span = { from: string; to: string | null };
 export type Cell = { station: Station; state: CellState; span: Span | null; waits: Span[]; workedSeconds: number | null };
 export type Outcome = "merged" | "failed" | "rejected" | "cut";
@@ -116,7 +116,11 @@ export function project(issue: RecordedIssue, now: Date): RunView {
   const waits = waitsOf(events, closedAt);
 
   const cells = STATIONS.map((station, i): Cell => {
-    if (starts[i] === -1) return { station, state: "not-reached", span: null, waits: [], workedSeconds: null };
+    if (starts[i] === -1) {
+      // A station with no label, when a later one has one, was passed over (EPIC-003, "what the history does", 5).
+      const passedOver = starts.slice(i + 1).some((start) => start !== -1);
+      return { station, state: passedOver ? "not-needed" : "not-reached", span: null, waits: [], workedSeconds: null };
+    }
     const current = open && i === last;
     const from = events[starts[i]].iso;
     const span: Span = { from, to: current ? null : (endOf(events, starts[i], station)?.iso ?? null) };
@@ -163,12 +167,15 @@ export function findRun(runs: RunView[], segment: string): RunView | undefined {
   return /^[1-9]\d*$/.test(segment) ? runs.find((run) => run.number === Number(segment)) : undefined;
 }
 
+// A station the run got to: not-reached and not-needed cells have no span, no block, no flag and no event.
+export const reached = (cell: Cell) => cell.state !== "not-reached" && cell.state !== "not-needed";
+
 // The word the grid's Result column shows.
 export function resultOf(run: RunView): "Merged" | "Failed" | "Rejected" | "Cut" | "Parked" | "Waiting" | "Running" {
   if (run.outcome === "merged") return "Merged";
   if (run.outcome === "failed") return "Failed";
   if (run.outcome === "rejected") return "Rejected";
   if (run.outcome === "cut") return "Cut";
-  const current = run.cells.filter((cell) => cell.state !== "not-reached").at(-1);
+  const current = run.cells.filter(reached).at(-1);
   return current?.state === "parked" ? "Parked" : current?.state === "waiting" ? "Waiting" : "Running";
 }

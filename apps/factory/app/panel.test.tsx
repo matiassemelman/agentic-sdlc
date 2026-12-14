@@ -3,6 +3,7 @@ import { describe, expect, it } from "vitest";
 import recorded from "../lib/panel/recorded-runs.json";
 import { project, sortRuns, type RecordedIssue, type RunView } from "../lib/panel/project";
 import { Panel } from "./panel";
+import { Shape } from "./shapes";
 
 const { recordedAt, issues } = recorded as unknown as { recordedAt: string; issues: RecordedIssue[] };
 const now = new Date(recordedAt);
@@ -61,5 +62,27 @@ describe("the panel page", () => {
     expect(html.match(/<th scope="row">/g)).toHaveLength(11);
     expect(html).toContain('aria-label="Parked"');
     expect(html).toContain('aria-label="Not reached"');
+    expect(html).toContain('aria-label="Not needed"');
+  });
+
+  it("says 'not needed' in the four cells of the runs that passed over the spec approval, with no link, time or other words", () => {
+    const html = render(recordedRuns());
+    const cells = html.match(/<td class="station">(?:(?!<\/td>).)*not needed<\/span><\/span><\/td>/g) ?? [];
+    expect(cells).toHaveLength(4);
+    for (const cell of cells) expect(cell).not.toMatch(/<a |<small| min| s</);
+  });
+
+  it("draws the not-needed shape as a dash, never as the dot of not reached", () => {
+    const needed = renderToStaticMarkup(<Shape state="not-needed" />);
+    expect(needed).toContain('aria-label="Not needed"');
+    expect(needed).toContain("<path");
+    expect(needed).not.toContain("<circle");
+    expect(renderToStaticMarkup(<Shape state="not-reached" />)).toContain("<circle");
+  });
+
+  it("names the column Spec approval and explains the shape in the legend", () => {
+    const html = render(recordedRuns());
+    expect(html).toContain("Spec approval<small>a person</small>");
+    expect(html).toContain("Not needed, the run went on without it");
   });
 });

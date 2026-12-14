@@ -129,6 +129,10 @@ tbody th {
   color: var(--running);
 }
 
+.muted-text {
+  color: var(--small);
+}
+
 .legend {
   display: flex;
   flex-wrap: wrap;

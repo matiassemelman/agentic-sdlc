@@ -3,6 +3,7 @@ import type { CellState } from "../lib/panel/project";
 // One shape per state, 16 px, named for screen readers. A rejected run uses the failed shape.
 const SHAPES: Record<CellState, { label: string; body: React.ReactNode }> = {
   "not-reached": { label: "Not reached", body: <circle cx="8" cy="8" r="2" fill="#BFC6CB" /> },
+  "not-needed": { label: "Not needed", body: <path d="M3 8h10" stroke="#5B6770" strokeWidth="2" /> },
   running: {
     label: "Running",
     body: (

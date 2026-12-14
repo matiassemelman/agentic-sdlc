@@ -28,10 +28,10 @@ const after = (seconds: number) => new Date(Date.parse(start) + seconds * 1000);
 
 describe("the 11 recorded runs (the epic's oracle table)", () => {
   const table: [number, string | null, CellState[], string][] = [
-    [41, "KAN-7", ["passed", "not-reached", "passed", "passed", "parked"], "Parked"],
-    [39, "KAN-6", ["passed", "not-reached", "passed", "passed", "parked"], "Parked"],
-    [27, "KAN-4", ["passed", "not-reached", "passed", "passed", "failed"], "Failed"],
-    [19, "KAN-3", ["passed", "not-reached", "passed", "passed", "passed"], "Merged"],
+    [41, "KAN-7", ["passed", "not-needed", "passed", "passed", "parked"], "Parked"],
+    [39, "KAN-6", ["passed", "not-needed", "passed", "passed", "parked"], "Parked"],
+    [27, "KAN-4", ["passed", "not-needed", "passed", "passed", "failed"], "Failed"],
+    [19, "KAN-3", ["passed", "not-needed", "passed", "passed", "passed"], "Merged"],
     [15, "KAN-2", ["failed", "not-reached", "not-reached", "not-reached", "not-reached"], "Failed"],
     [13, "KAN-2", ["failed", "not-reached", "not-reached", "not-reached", "not-reached"], "Failed"],
     [11, "KAN-1", ["passed", "rejected", "not-reached", "not-reached", "not-reached"], "Rejected"],
@@ -174,7 +174,7 @@ describe("a run that is open, with a made-up clock", () => {
   it("is running at a station of the factory", () => {
     const issue = madeUp([[start, "on", "station:spec"], ["2026-12-01T10:00:30Z", "on", "station:build"], ["2026-12-01T10:00:31Z", "off", "station:spec"]]);
     const run = project(issue, after(600));
-    expect(run.cells.map((c) => c.state)).toEqual(["passed", "not-reached", "running", "not-reached", "not-reached"]);
+    expect(run.cells.map((c) => c.state)).toEqual(["passed", "not-needed", "running", "not-reached", "not-reached"]);
     expect(run.cells[2]).toMatchObject({ span: { from: "2026-12-01T10:00:30Z", to: null }, workedSeconds: 570 });
     expect(resultOf(run)).toBe("Running");
   });

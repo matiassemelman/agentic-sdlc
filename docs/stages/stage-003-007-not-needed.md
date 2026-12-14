@@ -41,7 +41,7 @@ It builds on STAGE-003-004 and lands before STAGE-003-002.
 
 ## Progress
 
-- [ ] Built and committed on `panel/stage-003-007`
+- [x] Built and committed on `panel/stage-003-007`
 - [ ] Reviewed by a different agent
 - [ ] Pull request open, preview checked
 - [ ] Merged by Matias, relay check on production

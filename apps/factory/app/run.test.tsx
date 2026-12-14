@@ -75,12 +75,12 @@ describe("the grid and the run page", () => {
     for (const run of runs) expect(grid).toContain(`href="/runs/${run.number}"`);
   });
 
-  it("link each reached station to a place on the run page, and a station never reached to nothing", () => {
+  it("link each reached station to a place on the run page, and a station not reached or not needed to nothing", () => {
     for (const run of runs) {
       const html = page(run.number);
       for (const cell of run.cells) {
         const link = `href="/runs/${run.number}#station-${cell.station}"`;
-        if (cell.state === "not-reached") expect(grid, link).not.toContain(link);
+        if (cell.state === "not-reached" || cell.state === "not-needed") expect(grid, link).not.toContain(link);
         else {
           expect(grid, link).toContain(link);
           expect(html, `run #${run.number} ${cell.station}`).toContain(`id="station-${cell.station}"`);

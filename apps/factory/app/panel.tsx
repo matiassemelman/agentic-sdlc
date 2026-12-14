@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { band, STATION_NAMES, type Band } from "../lib/panel/band";
 import { formatDate, formatDuration } from "../lib/panel/format";
-import { resultOf, STATIONS, type Cell, type CellState, type RunView } from "../lib/panel/project";
+import { reached, resultOf, STATIONS, type Cell, type CellState, type RunView } from "../lib/panel/project";
 import { Shape, stateLabel } from "./shapes";
 
 // The grid shows this many runs; "Show more" shows the rest (EPIC-003, D4).
@@ -11,6 +11,7 @@ const WHO = ["agent", "a person", "agent", "CI", "the Maintainer"];
 
 const LEGEND: { state: CellState; label: string }[] = [
   { state: "not-reached", label: stateLabel("not-reached") },
+  { state: "not-needed", label: `${stateLabel("not-needed")}, the run went on without it` },
   { state: "running", label: stateLabel("running") },
   { state: "passed", label: stateLabel("passed") },
   { state: "waiting", label: stateLabel("waiting") },
@@ -29,7 +30,7 @@ export const RESULT_STATE: Record<ReturnType<typeof resultOf>, CellState> = {
   Running: "running",
 };
 
-export const TEXT_CLASS: Partial<Record<CellState, string>> = { failed: "failed-text", rejected: "failed-text", running: "running-text" };
+export const TEXT_CLASS: Partial<Record<CellState, string>> = { failed: "failed-text", rejected: "failed-text", running: "running-text", "not-needed": "muted-text" };
 
 const stoppedFor = (count: number) => `stopped ${count === 1 ? "once" : count === 2 ? "twice" : `${count} times`} for a person`;
 
@@ -49,7 +50,7 @@ function StationCell({ cell, run }: { cell: Cell; run: RunView }) {
   );
   return (
     <td className="station">
-      {cell.state === "not-reached" ? (
+      {!reached(cell) ? (
         content
       ) : (
         <Link className="cell-link" href={`/runs/${run.number}#station-${cell.station}`} prefetch={false}>
