@@ -53,7 +53,7 @@ The code and its tests need no token, so the stage can be built before the token
 ## Progress
 
 - [ ] Matias put `PANEL_GITHUB_TOKEN` in Vercel
-- [ ] Built and committed on `panel/stage-003-002`
+- [x] Built and committed on `panel/stage-003-002`
 - [ ] Reviewed by a different agent
 - [ ] Pull request open, preview checked
 - [ ] Merged by Matias, relay check on production
