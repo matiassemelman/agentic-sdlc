@@ -102,7 +102,7 @@ export function project(issue: RecordedIssue, now: Date): RunView {
   const open = closedEvent === undefined; // the history, not the issue's `state`, says whether it closed
   const closedAt = closedEvent?.iso ?? null;
 
-  const fromLabels = events.find((event) => event.kind === "on" && event.label in OUTCOME_LABELS);
+  const fromLabels = events.find((event) => event.kind === "on" && Object.hasOwn(OUTCOME_LABELS, event.label));
   // A closed run with no outcome label was cut: it stopped with its station still on.
   const outcome: Outcome | null = open ? null : fromLabels ? OUTCOME_LABELS[fromLabels.label] : "cut";
 

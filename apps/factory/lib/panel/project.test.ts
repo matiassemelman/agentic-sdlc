@@ -151,6 +151,20 @@ describe("what the history does", () => {
     expect(recordedRun(41, noisy)).toEqual(recordedRun(41));
   });
 
+  it("4. a label named like a property of Object is an unknown label, not an outcome (run #27)", () => {
+    const issue = issueOf(27);
+    const extra: RecordedEvent[] = ["constructor", "toString"].map((name) => ({
+      __typename: "LabeledEvent",
+      createdAt: "2026-10-21T13:31:00Z",
+      label: { name },
+    }));
+    const nodes = [...issue.timelineItems.nodes.slice(0, -1), ...extra, ...issue.timelineItems.nodes.slice(-1)];
+    const noisy = recordedRun(27, { ...issue, timelineItems: { nodes } });
+    expect(noisy.outcome).toBe("failed");
+    expect(resultOf(noisy)).toBe("Failed");
+    expect(noisy).toEqual(recordedRun(27));
+  });
+
   it("trusts the history over the issue's state", () => {
     expect(recordedRun(27, { ...issueOf(27), state: "OPEN" }).open).toBe(false);
   });
