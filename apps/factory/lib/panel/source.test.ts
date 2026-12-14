@@ -115,6 +115,18 @@ describe("a failed read", () => {
     expect(JSON.stringify(panel)).not.toMatch(new RegExp(`${TOKEN}|credentials|rate limit|Something broke|Bad gateway|authorization|bearer`, "i"));
   });
 
+  it("with one broken event in the answer returns the good runs and the notice, not a broken page", async () => {
+    const { github, clock, read } = setup();
+    const good = await read();
+    const issues = recordedIssues();
+    delete (issues[3].timelineItems.nodes[0] as { createdAt?: string }).createdAt;
+    github.next = () => jsonResponse(answerOf(issues));
+    clock.ms += 60_000;
+    const panel = await read();
+    expect(panel.runs).toEqual(good.runs);
+    expect(panel.notice).toBe("The latest read from GitHub did not go through. These runs are from 60 s ago.");
+  });
+
   it("as the first read returns the notice and no runs, and does not throw", async () => {
     const { github, read } = setup();
     github.next = down;

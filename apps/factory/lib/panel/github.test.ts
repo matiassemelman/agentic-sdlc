@@ -4,6 +4,7 @@ import { answerOf, fakeGithub, jsonResponse, recordedIssues } from "./fakes";
 import { GITHUB_GRAPHQL_URL, GithubReadError, MAX_EVENTS, MAX_RUNS, readRuns, REPO, RUNS_QUERY, TIMEOUT_MS } from "./github";
 
 const TOKEN = "test-token-not-a-secret";
+type Fields = Record<string, unknown>;
 const squash = (text: string) => text.replace(/\s+/g, " ").trim();
 
 describe("the query", () => {
@@ -57,7 +58,23 @@ describe("readRuns", () => {
     expect((await readRuns(TOKEN, github.fetch)).issues).toHaveLength(11);
   });
 
+  // The real recorded answer with one field of one run, or of one of its events, broken.
+  const broken = (change: (issue: Fields, event: Fields) => void) => () => {
+    const issues = recordedIssues();
+    const run = issues.find((issue) => issue.number === 19)!;
+    change(run as unknown as Fields, run.timelineItems.nodes[0] as unknown as Fields);
+    return jsonResponse(answerOf(issues));
+  };
   const failures: [string, () => Promise<Response> | Response][] = [
+    ["an event with no createdAt", broken((_i, e) => delete e.createdAt)],
+    ["an event with a date that does not parse", broken((_i, e) => (e.createdAt = "yesterday-ish"))],
+    ["an event of a type the query did not ask for", broken((_i, e) => (e.__typename = "ReopenedEvent"))],
+    ["a label event with no label", broken((_i, e) => delete e.label)],
+    ["a label event whose label has no name", broken((_i, e) => (e.label = { name: 7 }))],
+    ["a run with no createdAt", broken((i) => delete i.createdAt)],
+    ["a run with a createdAt that does not parse", broken((i) => (i.createdAt = "not a date"))],
+    ["a run with no state", broken((i) => delete i.state)],
+    ["a run with a closedAt that does not parse", broken((i) => (i.closedAt = "garbage"))],
     ["a rate limit", () => jsonResponse({ message: `API rate limit exceeded for ${TOKEN}` }, 403)],
     ["a bad token", () => jsonResponse({ message: `Bad credentials ${TOKEN}` }, 401)],
     ["errors beside data", () => jsonResponse({ ...answerOf(recordedIssues()), errors: [{ message: `Partial ${TOKEN}` }] })],

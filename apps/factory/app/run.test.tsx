@@ -1,7 +1,7 @@
 import { renderToStaticMarkup } from "react-dom/server";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { recordedRead } from "../lib/panel/recorded";
-import { findRun } from "../lib/panel/project";
+import { findRun, project, type RecordedIssue } from "../lib/panel/project";
 import { readPanel, type PanelRead } from "../lib/panel/source";
 import { Panel } from "./panel";
 import { RunDetail } from "./run";
@@ -77,6 +77,35 @@ describe("the run page of the others", () => {
 
   it("a run with no card says so, as the grid does", () => {
     expect(text(page(7))).toContain("run #7, no card");
+  });
+});
+
+describe("the run page while GitHub does not answer", () => {
+  // Run #50 began its build at 11:29 and has been stopped for a person since 11:50. The read, at 12:00, is 10 minutes old when the page is asked for.
+  const readAt = new Date("2026-12-14T12:00:00Z");
+  const issue: RecordedIssue = {
+    number: 50,
+    title: "KAN-50: A made-up run",
+    state: "OPEN",
+    createdAt: "2026-12-14T11:29:00Z",
+    closedAt: null,
+    timelineItems: {
+      nodes: [
+        { __typename: "LabeledEvent", createdAt: "2026-12-14T11:29:00Z", label: { name: "station:build" } },
+        { __typename: "LabeledEvent", createdAt: "2026-12-14T11:50:00Z", label: { name: "escalated" } },
+      ],
+    },
+  };
+  const run = project(issue, readAt);
+  const stale: PanelRead = { runs: [run], at: readAt, now: new Date(readAt.getTime() + 10 * 60 * 1000), notice: "The latest read from GitHub did not go through. These runs are from 10 min ago." };
+
+  it("prints the stop and the work of the time of the read, as the grid does, not of the request", () => {
+    const html = renderToStaticMarkup(<RunDetail run={run} read={stale} />);
+    expect(run.cells.find((cell) => cell.station === "build")).toMatchObject({ state: "waiting", workedSeconds: 21 * 60 });
+    expect(html).toMatch(/class="flag-label waiting [a-z]+"[^>]*>waiting 10 min<\/span>/);
+    expect(text(html)).toContain("Build worked 21 min");
+    expect(text(html)).not.toContain("waiting 20 min");
+    expect(text(html)).toContain("Updated 10 min ago");
   });
 });
 

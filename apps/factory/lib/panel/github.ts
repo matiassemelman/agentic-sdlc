@@ -38,16 +38,26 @@ export class GithubReadError extends Error {}
 
 const isRecord = (value: unknown): value is Record<string, unknown> => typeof value === "object" && value !== null;
 
+const EVENT_TYPES = ["LabeledEvent", "UnlabeledEvent", "ClosedEvent"];
+const isTime = (value: unknown): value is string => typeof value === "string" && Number.isFinite(Date.parse(value));
+
+// One field wrong in one event or run fails the whole read: the projection and the time formatting trust what they get.
+function wellFormed(node: Record<string, unknown>): boolean {
+  const timeline = node.timelineItems;
+  if (typeof node.number !== "number" || typeof node.title !== "string" || typeof node.state !== "string") return false;
+  if (!isTime(node.createdAt) || !(node.closedAt === null || isTime(node.closedAt))) return false;
+  if (!isRecord(timeline) || !Array.isArray(timeline.nodes)) return false;
+  return timeline.nodes.every((event) => {
+    if (!isRecord(event) || typeof event.__typename !== "string" || !EVENT_TYPES.includes(event.__typename) || !isTime(event.createdAt)) return false;
+    return event.__typename === "ClosedEvent" || (isRecord(event.label) && typeof event.label.name === "string");
+  });
+}
+
 function parse(body: unknown): RunsRead {
   const issues = isRecord(body) && isRecord(body.data) && isRecord(body.data.repository) ? body.data.repository.issues : undefined;
   if (!isRecord(issues) || typeof issues.totalCount !== "number" || !Array.isArray(issues.nodes)) throw new GithubReadError("The answer has no runs");
   const nodes = issues.nodes.filter(isRecord);
-  for (const node of nodes) {
-    const timeline = node.timelineItems;
-    if (typeof node.number !== "number" || typeof node.title !== "string" || !isRecord(timeline) || !Array.isArray(timeline.nodes)) {
-      throw new GithubReadError("A run in the answer is malformed");
-    }
-  }
+  if (!nodes.every(wellFormed)) throw new GithubReadError("A run in the answer is malformed");
   return { issues: nodes as unknown as RecordedIssue[], totalCount: issues.totalCount };
 }
 
