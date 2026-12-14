@@ -42,6 +42,6 @@ It builds on STAGE-003-004 and lands before STAGE-003-002.
 ## Progress
 
 - [x] Built and committed on `panel/stage-003-007`
-- [ ] Reviewed by a different agent
+- [x] Reviewed by a different agent (2026-12-14: one finding, fixed. The work bar's filter had no test; two made-up histories now hold it, shown red)
 - [ ] Pull request open, preview checked
 - [ ] Merged by Matias, relay check on production

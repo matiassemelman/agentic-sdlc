@@ -36,7 +36,7 @@ Three first screens and three data plans were compared on the 11 real runs. The 
 | [STAGE-003-004](../stages/stage-003-004-run-page.md) | The run page with the work bar | Built and reviewed on 2026-12-14, on top of 003; waits for the push, the preview and Matias's merge | |
 | STAGE-003-005 | The line with replay, at `/line` | Not designed | |
 | STAGE-003-006 | Tokens and USD per station | Needs Matias's go-ahead | |
-| [STAGE-003-007](../stages/stage-003-007-not-needed.md) | A station the run did not need says so; the spec's approval takes a glossary name | Ready; on top of 004, before 002 | |
+| [STAGE-003-007](../stages/stage-003-007-not-needed.md) | A station the run did not need says so; the spec's approval takes a glossary name | Built and reviewed on 2026-12-14, on top of 004 and before 002; waits for the push, the preview and Matias's merge | |
 
 STAGE-003-006 changes `packages/stations` and `build.yml`, and counts as checked only with a paid run (`CODING_STANDARDS.md`, rule 3). It starts when Matias says so.
 
