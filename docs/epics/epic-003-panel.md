@@ -36,6 +36,7 @@ Three first screens and three data plans were compared on the 11 real runs. The 
 | [STAGE-003-004](../stages/stage-003-004-run-page.md) | The run page with the work bar | Built and reviewed on 2026-12-14, on top of 003; waits for the push, the preview and Matias's merge | |
 | STAGE-003-005 | The line with replay, at `/line` | Not designed | |
 | STAGE-003-006 | Tokens and USD per station | Needs Matias's go-ahead | |
+| [STAGE-003-007](../stages/stage-003-007-not-needed.md) | A station the run did not need says so; the spec's approval takes a glossary name | Ready; on top of 004, before 002 | |
 
 STAGE-003-006 changes `packages/stations` and `build.yml`, and counts as checked only with a paid run (`CODING_STANDARDS.md`, rule 3). It starts when Matias says so.
 
@@ -93,21 +94,22 @@ query($owner: String!, $name: String!) {
 }
 ```
 
-**Four things the history does that the projection must take.** Each needs a test on the real history of the run named.
+**Five things the history does that the projection must take.** Each needs a test on the real history of the run named.
 
 1. `escalated` comes and goes inside `build`: twice in run #27, and once for 10.1 hours in run #19. Each pair is a wait inside the station, not a new station.
 2. A run can be closed with its station label still on. Run #8 has `station:build` and no outcome: its last station is **cut**. Run #7 has `station:spec-approval` and `outcome:failed`: the outcome decides.
 3. The order of labels varies: the next station's label arrives a second before or a second after the last one is removed. A station ends at the first of three events: the next station's `labeled`, its own `unlabeled`, the `closed`.
 4. Run #4 carries an older label, `spec:rejected`. It means `outcome:rejected`. Unknown labels are ignored.
+5. A run can pass over a station. The spec gate lets a clear spec go on to build, so `station:spec-approval` is on a run only when the gate escalated its spec: runs #19, #27, #39 and #41 never had it. A station with no label, when a later station has one, was **not needed**. Only a station with no label and no later station was not reached.
 
 **What the grid must show for the 11 runs.** This is the oracle for the tests.
 
-| Run | Card | Spec | Spec review | Build | Gates | Merge | Result |
+| Run | Card | Spec | Spec approval | Build | Gates | Merge | Result |
 |---|---|---|---|---|---|---|---|
-| #41 | KAN-7 | passed, 23 s | not reached | passed, 6 min 16 s | passed, 4 min 34 s | parked since 21 Oct 2026 | open |
-| #39 | KAN-6 | passed | not reached | passed | passed | parked since 21 Oct 2026 | open |
-| #27 | KAN-4 | passed | not reached | passed, 2 waits | passed | failed | failed |
-| #19 | KAN-3 | passed | not reached | passed, 2 waits, one of 10.1 h | passed | passed | merged |
+| #41 | KAN-7 | passed, 23 s | not needed | passed, 6 min 16 s | passed, 4 min 34 s | parked since 21 Oct 2026 | open |
+| #39 | KAN-6 | passed | not needed | passed | passed | parked since 21 Oct 2026 | open |
+| #27 | KAN-4 | passed | not needed | passed, 2 waits | passed | failed | failed |
+| #19 | KAN-3 | passed | not needed | passed, 2 waits, one of 10.1 h | passed | passed | merged |
 | #15 | KAN-2 | failed | not reached | not reached | not reached | not reached | failed |
 | #13 | KAN-2 | failed | not reached | not reached | not reached | not reached | failed |
 | #11 | KAN-1 | passed | rejected | not reached | not reached | not reached | rejected |
