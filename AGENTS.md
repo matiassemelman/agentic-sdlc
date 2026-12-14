@@ -13,7 +13,7 @@ Instructions for any coding agent (Claude Code, Cursor, Copilot, Gemini) working
   - `lib/`: pure logic, each module with a `*.test.ts` beside it.
   - `components/`, `app/`: the page.
   - `e2e/`: Playwright tests.
-- `apps/factory`: the relay from the board's webhook to the `Board` workflow (the panel later). Agents do not change it.
+- `apps/factory`: the relay from the board's webhook to the `Board` workflow, and the panel. Agents do not change it.
 - `packages/stations`: the factory's stations and its board logic (spec now; eval, review and tester later), run by GitHub Actions with Node 24. Agents do not change it during a run.
 - `tickets/`: the prepared tickets a run can start from. Agents do not change them.
 - `.claude/skills/`: skills shared by local and cloud agents (`write-spec` is the spec station's instructions).

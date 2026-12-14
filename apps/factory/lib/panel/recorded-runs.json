@@ -1,0 +1,832 @@
+{
+  "recordedAt": "2026-12-14T18:38:29Z",
+  "issues": [
+    {
+      "number": 41,
+      "title": "KAN-7: Price per guest for each room",
+      "state": "OPEN",
+      "createdAt": "2026-10-21T16:33:45Z",
+      "closedAt": null,
+      "timelineItems": {
+        "pageInfo": {
+          "hasNextPage": false
+        },
+        "nodes": [
+          {
+            "__typename": "LabeledEvent",
+            "createdAt": "2026-10-21T16:33:46Z",
+            "label": {
+              "name": "run"
+            }
+          },
+          {
+            "__typename": "LabeledEvent",
+            "createdAt": "2026-10-21T16:33:47Z",
+            "label": {
+              "name": "station:spec"
+            }
+          },
+          {
+            "__typename": "LabeledEvent",
+            "createdAt": "2026-10-21T16:33:47Z",
+            "label": {
+              "name": "ticket:price-per-guest"
+            }
+          },
+          {
+            "__typename": "LabeledEvent",
+            "createdAt": "2026-10-21T16:34:10Z",
+            "label": {
+              "name": "station:build"
+            }
+          },
+          {
+            "__typename": "UnlabeledEvent",
+            "createdAt": "2026-10-21T16:34:11Z",
+            "label": {
+              "name": "station:spec"
+            }
+          },
+          {
+            "__typename": "LabeledEvent",
+            "createdAt": "2026-10-21T16:40:26Z",
+            "label": {
+              "name": "station:gates"
+            }
+          },
+          {
+            "__typename": "UnlabeledEvent",
+            "createdAt": "2026-10-21T16:40:26Z",
+            "label": {
+              "name": "station:build"
+            }
+          },
+          {
+            "__typename": "LabeledEvent",
+            "createdAt": "2026-10-21T16:45:00Z",
+            "label": {
+              "name": "station:maintainer"
+            }
+          },
+          {
+            "__typename": "UnlabeledEvent",
+            "createdAt": "2026-10-21T16:45:01Z",
+            "label": {
+              "name": "station:gates"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "number": 39,
+      "title": "KAN-6: Sort the rooms by price",
+      "state": "OPEN",
+      "createdAt": "2026-10-21T16:12:12Z",
+      "closedAt": null,
+      "timelineItems": {
+        "pageInfo": {
+          "hasNextPage": false
+        },
+        "nodes": [
+          {
+            "__typename": "LabeledEvent",
+            "createdAt": "2026-10-21T16:12:13Z",
+            "label": {
+              "name": "run"
+            }
+          },
+          {
+            "__typename": "LabeledEvent",
+            "createdAt": "2026-10-21T16:12:14Z",
+            "label": {
+              "name": "station:spec"
+            }
+          },
+          {
+            "__typename": "LabeledEvent",
+            "createdAt": "2026-10-21T16:12:14Z",
+            "label": {
+              "name": "ticket:room-order"
+            }
+          },
+          {
+            "__typename": "LabeledEvent",
+            "createdAt": "2026-10-21T16:12:34Z",
+            "label": {
+              "name": "station:build"
+            }
+          },
+          {
+            "__typename": "UnlabeledEvent",
+            "createdAt": "2026-10-21T16:12:35Z",
+            "label": {
+              "name": "station:spec"
+            }
+          },
+          {
+            "__typename": "LabeledEvent",
+            "createdAt": "2026-10-21T16:18:16Z",
+            "label": {
+              "name": "station:gates"
+            }
+          },
+          {
+            "__typename": "UnlabeledEvent",
+            "createdAt": "2026-10-21T16:18:17Z",
+            "label": {
+              "name": "station:build"
+            }
+          },
+          {
+            "__typename": "LabeledEvent",
+            "createdAt": "2026-10-21T16:33:41Z",
+            "label": {
+              "name": "station:maintainer"
+            }
+          },
+          {
+            "__typename": "UnlabeledEvent",
+            "createdAt": "2026-10-21T16:33:42Z",
+            "label": {
+              "name": "station:gates"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "number": 27,
+      "title": "KAN-4: Filter rooms by number of guests",
+      "state": "CLOSED",
+      "createdAt": "2026-10-21T12:58:26Z",
+      "closedAt": "2026-10-21T13:31:49Z",
+      "timelineItems": {
+        "pageInfo": {
+          "hasNextPage": false
+        },
+        "nodes": [
+          {
+            "__typename": "LabeledEvent",
+            "createdAt": "2026-10-21T12:58:28Z",
+            "label": {
+              "name": "run"
+            }
+          },
+          {
+            "__typename": "LabeledEvent",
+            "createdAt": "2026-10-21T12:58:28Z",
+            "label": {
+              "name": "ticket:guest-filter"
+            }
+          },
+          {
+            "__typename": "LabeledEvent",
+            "createdAt": "2026-10-21T12:58:28Z",
+            "label": {
+              "name": "station:spec"
+            }
+          },
+          {
+            "__typename": "LabeledEvent",
+            "createdAt": "2026-10-21T12:59:00Z",
+            "label": {
+              "name": "station:build"
+            }
+          },
+          {
+            "__typename": "UnlabeledEvent",
+            "createdAt": "2026-10-21T12:59:01Z",
+            "label": {
+              "name": "station:spec"
+            }
+          },
+          {
+            "__typename": "LabeledEvent",
+            "createdAt": "2026-10-21T13:08:47Z",
+            "label": {
+              "name": "escalated"
+            }
+          },
+          {
+            "__typename": "UnlabeledEvent",
+            "createdAt": "2026-10-21T13:14:02Z",
+            "label": {
+              "name": "escalated"
+            }
+          },
+          {
+            "__typename": "LabeledEvent",
+            "createdAt": "2026-10-21T13:22:02Z",
+            "label": {
+              "name": "escalated"
+            }
+          },
+          {
+            "__typename": "UnlabeledEvent",
+            "createdAt": "2026-10-21T13:23:16Z",
+            "label": {
+              "name": "escalated"
+            }
+          },
+          {
+            "__typename": "LabeledEvent",
+            "createdAt": "2026-10-21T13:28:05Z",
+            "label": {
+              "name": "station:gates"
+            }
+          },
+          {
+            "__typename": "UnlabeledEvent",
+            "createdAt": "2026-10-21T13:28:06Z",
+            "label": {
+              "name": "station:build"
+            }
+          },
+          {
+            "__typename": "LabeledEvent",
+            "createdAt": "2026-10-21T13:29:04Z",
+            "label": {
+              "name": "station:maintainer"
+            }
+          },
+          {
+            "__typename": "UnlabeledEvent",
+            "createdAt": "2026-10-21T13:29:05Z",
+            "label": {
+              "name": "station:gates"
+            }
+          },
+          {
+            "__typename": "LabeledEvent",
+            "createdAt": "2026-10-21T13:31:47Z",
+            "label": {
+              "name": "outcome:failed"
+            }
+          },
+          {
+            "__typename": "UnlabeledEvent",
+            "createdAt": "2026-10-21T13:31:48Z",
+            "label": {
+              "name": "station:maintainer"
+            }
+          },
+          {
+            "__typename": "ClosedEvent",
+            "createdAt": "2026-10-21T13:31:49Z"
+          }
+        ]
+      }
+    },
+    {
+      "number": 19,
+      "title": "KAN-3: Prices in euros or US dollars",
+      "state": "CLOSED",
+      "createdAt": "2026-10-21T01:36:37Z",
+      "closedAt": "2026-10-21T12:52:44Z",
+      "timelineItems": {
+        "pageInfo": {
+          "hasNextPage": false
+        },
+        "nodes": [
+          {
+            "__typename": "LabeledEvent",
+            "createdAt": "2026-10-21T01:36:38Z",
+            "label": {
+              "name": "run"
+            }
+          },
+          {
+            "__typename": "LabeledEvent",
+            "createdAt": "2026-10-21T01:36:38Z",
+            "label": {
+              "name": "ticket:usd-prices"
+            }
+          },
+          {
+            "__typename": "LabeledEvent",
+            "createdAt": "2026-10-21T01:36:38Z",
+            "label": {
+              "name": "station:spec"
+            }
+          },
+          {
+            "__typename": "LabeledEvent",
+            "createdAt": "2026-10-21T01:37:00Z",
+            "label": {
+              "name": "station:build"
+            }
+          },
+          {
+            "__typename": "UnlabeledEvent",
+            "createdAt": "2026-10-21T01:37:00Z",
+            "label": {
+              "name": "station:spec"
+            }
+          },
+          {
+            "__typename": "LabeledEvent",
+            "createdAt": "2026-10-21T01:38:06Z",
+            "label": {
+              "name": "escalated"
+            }
+          },
+          {
+            "__typename": "UnlabeledEvent",
+            "createdAt": "2026-10-21T01:40:20Z",
+            "label": {
+              "name": "escalated"
+            }
+          },
+          {
+            "__typename": "LabeledEvent",
+            "createdAt": "2026-10-21T01:58:46Z",
+            "label": {
+              "name": "escalated"
+            }
+          },
+          {
+            "__typename": "UnlabeledEvent",
+            "createdAt": "2026-10-21T12:04:02Z",
+            "label": {
+              "name": "escalated"
+            }
+          },
+          {
+            "__typename": "LabeledEvent",
+            "createdAt": "2026-10-21T12:47:19Z",
+            "label": {
+              "name": "station:gates"
+            }
+          },
+          {
+            "__typename": "UnlabeledEvent",
+            "createdAt": "2026-10-21T12:47:20Z",
+            "label": {
+              "name": "station:build"
+            }
+          },
+          {
+            "__typename": "LabeledEvent",
+            "createdAt": "2026-10-21T12:48:26Z",
+            "label": {
+              "name": "station:maintainer"
+            }
+          },
+          {
+            "__typename": "UnlabeledEvent",
+            "createdAt": "2026-10-21T12:48:27Z",
+            "label": {
+              "name": "station:gates"
+            }
+          },
+          {
+            "__typename": "LabeledEvent",
+            "createdAt": "2026-10-21T12:52:42Z",
+            "label": {
+              "name": "outcome:merged"
+            }
+          },
+          {
+            "__typename": "UnlabeledEvent",
+            "createdAt": "2026-10-21T12:52:43Z",
+            "label": {
+              "name": "station:maintainer"
+            }
+          },
+          {
+            "__typename": "ClosedEvent",
+            "createdAt": "2026-10-21T12:52:44Z"
+          }
+        ]
+      }
+    },
+    {
+      "number": 15,
+      "title": "KAN-2: Total price of a stay, with the tourist tax",
+      "state": "CLOSED",
+      "createdAt": "2026-10-21T00:06:43Z",
+      "closedAt": "2026-10-21T00:07:26Z",
+      "timelineItems": {
+        "pageInfo": {
+          "hasNextPage": false
+        },
+        "nodes": [
+          {
+            "__typename": "LabeledEvent",
+            "createdAt": "2026-10-21T00:06:45Z",
+            "label": {
+              "name": "run"
+            }
+          },
+          {
+            "__typename": "LabeledEvent",
+            "createdAt": "2026-10-21T00:06:45Z",
+            "label": {
+              "name": "ticket:stay-total"
+            }
+          },
+          {
+            "__typename": "LabeledEvent",
+            "createdAt": "2026-10-21T00:06:45Z",
+            "label": {
+              "name": "station:spec"
+            }
+          },
+          {
+            "__typename": "LabeledEvent",
+            "createdAt": "2026-10-21T00:07:25Z",
+            "label": {
+              "name": "outcome:failed"
+            }
+          },
+          {
+            "__typename": "UnlabeledEvent",
+            "createdAt": "2026-10-21T00:07:25Z",
+            "label": {
+              "name": "station:spec"
+            }
+          },
+          {
+            "__typename": "ClosedEvent",
+            "createdAt": "2026-10-21T00:07:26Z"
+          }
+        ]
+      }
+    },
+    {
+      "number": 13,
+      "title": "KAN-2: Total price of a stay, with the tourist tax",
+      "state": "CLOSED",
+      "createdAt": "2026-10-20T23:43:03Z",
+      "closedAt": "2026-10-20T23:43:47Z",
+      "timelineItems": {
+        "pageInfo": {
+          "hasNextPage": false
+        },
+        "nodes": [
+          {
+            "__typename": "LabeledEvent",
+            "createdAt": "2026-10-20T23:43:04Z",
+            "label": {
+              "name": "run"
+            }
+          },
+          {
+            "__typename": "LabeledEvent",
+            "createdAt": "2026-10-20T23:43:04Z",
+            "label": {
+              "name": "ticket:stay-total"
+            }
+          },
+          {
+            "__typename": "LabeledEvent",
+            "createdAt": "2026-10-20T23:43:04Z",
+            "label": {
+              "name": "station:spec"
+            }
+          },
+          {
+            "__typename": "LabeledEvent",
+            "createdAt": "2026-10-20T23:43:45Z",
+            "label": {
+              "name": "outcome:failed"
+            }
+          },
+          {
+            "__typename": "UnlabeledEvent",
+            "createdAt": "2026-10-20T23:43:45Z",
+            "label": {
+              "name": "station:spec"
+            }
+          },
+          {
+            "__typename": "ClosedEvent",
+            "createdAt": "2026-10-20T23:43:47Z"
+          }
+        ]
+      }
+    },
+    {
+      "number": 11,
+      "title": "KAN-1: Filter rooms by number of guests",
+      "state": "CLOSED",
+      "createdAt": "2026-10-20T22:35:53Z",
+      "closedAt": "2026-10-20T23:06:32Z",
+      "timelineItems": {
+        "pageInfo": {
+          "hasNextPage": false
+        },
+        "nodes": [
+          {
+            "__typename": "LabeledEvent",
+            "createdAt": "2026-10-20T22:35:54Z",
+            "label": {
+              "name": "run"
+            }
+          },
+          {
+            "__typename": "LabeledEvent",
+            "createdAt": "2026-10-20T22:35:55Z",
+            "label": {
+              "name": "ticket:guest-filter"
+            }
+          },
+          {
+            "__typename": "LabeledEvent",
+            "createdAt": "2026-10-20T22:35:55Z",
+            "label": {
+              "name": "station:spec"
+            }
+          },
+          {
+            "__typename": "LabeledEvent",
+            "createdAt": "2026-10-20T22:36:21Z",
+            "label": {
+              "name": "station:spec-approval"
+            }
+          },
+          {
+            "__typename": "UnlabeledEvent",
+            "createdAt": "2026-10-20T22:36:22Z",
+            "label": {
+              "name": "station:spec"
+            }
+          },
+          {
+            "__typename": "LabeledEvent",
+            "createdAt": "2026-10-20T23:06:31Z",
+            "label": {
+              "name": "outcome:rejected"
+            }
+          },
+          {
+            "__typename": "UnlabeledEvent",
+            "createdAt": "2026-10-20T23:06:31Z",
+            "label": {
+              "name": "station:spec-approval"
+            }
+          },
+          {
+            "__typename": "ClosedEvent",
+            "createdAt": "2026-10-20T23:06:32Z"
+          }
+        ]
+      }
+    },
+    {
+      "number": 8,
+      "title": "KAN-4: Filter rooms by number of guests",
+      "state": "CLOSED",
+      "createdAt": "2026-10-20T17:02:16Z",
+      "closedAt": "2026-10-20T22:22:12Z",
+      "timelineItems": {
+        "pageInfo": {
+          "hasNextPage": false
+        },
+        "nodes": [
+          {
+            "__typename": "LabeledEvent",
+            "createdAt": "2026-10-20T17:02:17Z",
+            "label": {
+              "name": "run"
+            }
+          },
+          {
+            "__typename": "LabeledEvent",
+            "createdAt": "2026-10-20T17:02:17Z",
+            "label": {
+              "name": "ticket:guest-filter"
+            }
+          },
+          {
+            "__typename": "LabeledEvent",
+            "createdAt": "2026-10-20T17:02:17Z",
+            "label": {
+              "name": "station:spec"
+            }
+          },
+          {
+            "__typename": "UnlabeledEvent",
+            "createdAt": "2026-10-20T17:02:42Z",
+            "label": {
+              "name": "station:spec"
+            }
+          },
+          {
+            "__typename": "LabeledEvent",
+            "createdAt": "2026-10-20T17:02:42Z",
+            "label": {
+              "name": "station:spec-approval"
+            }
+          },
+          {
+            "__typename": "LabeledEvent",
+            "createdAt": "2026-10-20T21:56:09Z",
+            "label": {
+              "name": "station:build"
+            }
+          },
+          {
+            "__typename": "UnlabeledEvent",
+            "createdAt": "2026-10-20T21:56:10Z",
+            "label": {
+              "name": "station:spec-approval"
+            }
+          },
+          {
+            "__typename": "ClosedEvent",
+            "createdAt": "2026-10-20T22:22:12Z"
+          }
+        ]
+      }
+    },
+    {
+      "number": 7,
+      "title": "Filter rooms by number of guests",
+      "state": "CLOSED",
+      "createdAt": "2026-10-20T17:00:23Z",
+      "closedAt": "2026-10-20T17:00:52Z",
+      "timelineItems": {
+        "pageInfo": {
+          "hasNextPage": false
+        },
+        "nodes": [
+          {
+            "__typename": "LabeledEvent",
+            "createdAt": "2026-10-20T17:00:25Z",
+            "label": {
+              "name": "run"
+            }
+          },
+          {
+            "__typename": "LabeledEvent",
+            "createdAt": "2026-10-20T17:00:25Z",
+            "label": {
+              "name": "ticket:guest-filter"
+            }
+          },
+          {
+            "__typename": "LabeledEvent",
+            "createdAt": "2026-10-20T17:00:25Z",
+            "label": {
+              "name": "station:spec"
+            }
+          },
+          {
+            "__typename": "LabeledEvent",
+            "createdAt": "2026-10-20T17:00:46Z",
+            "label": {
+              "name": "station:spec-approval"
+            }
+          },
+          {
+            "__typename": "UnlabeledEvent",
+            "createdAt": "2026-10-20T17:00:51Z",
+            "label": {
+              "name": "station:spec"
+            }
+          },
+          {
+            "__typename": "LabeledEvent",
+            "createdAt": "2026-10-20T17:00:51Z",
+            "label": {
+              "name": "outcome:failed"
+            }
+          },
+          {
+            "__typename": "ClosedEvent",
+            "createdAt": "2026-10-20T17:00:52Z"
+          }
+        ]
+      }
+    },
+    {
+      "number": 6,
+      "title": "Filter rooms by number of guests",
+      "state": "CLOSED",
+      "createdAt": "2026-10-20T16:56:58Z",
+      "closedAt": "2026-10-20T16:57:03Z",
+      "timelineItems": {
+        "pageInfo": {
+          "hasNextPage": false
+        },
+        "nodes": [
+          {
+            "__typename": "LabeledEvent",
+            "createdAt": "2026-10-20T16:57:00Z",
+            "label": {
+              "name": "run"
+            }
+          },
+          {
+            "__typename": "LabeledEvent",
+            "createdAt": "2026-10-20T16:57:00Z",
+            "label": {
+              "name": "ticket:guest-filter"
+            }
+          },
+          {
+            "__typename": "LabeledEvent",
+            "createdAt": "2026-10-20T16:57:00Z",
+            "label": {
+              "name": "station:spec"
+            }
+          },
+          {
+            "__typename": "LabeledEvent",
+            "createdAt": "2026-10-20T16:57:01Z",
+            "label": {
+              "name": "outcome:failed"
+            }
+          },
+          {
+            "__typename": "UnlabeledEvent",
+            "createdAt": "2026-10-20T16:57:01Z",
+            "label": {
+              "name": "station:spec"
+            }
+          },
+          {
+            "__typename": "ClosedEvent",
+            "createdAt": "2026-10-20T16:57:04Z"
+          }
+        ]
+      }
+    },
+    {
+      "number": 4,
+      "title": "Filter rooms by number of guests",
+      "state": "CLOSED",
+      "createdAt": "2026-10-20T16:31:45Z",
+      "closedAt": "2026-10-20T16:39:53Z",
+      "timelineItems": {
+        "pageInfo": {
+          "hasNextPage": false
+        },
+        "nodes": [
+          {
+            "__typename": "LabeledEvent",
+            "createdAt": "2026-10-20T16:31:47Z",
+            "label": {
+              "name": "run"
+            }
+          },
+          {
+            "__typename": "LabeledEvent",
+            "createdAt": "2026-10-20T16:31:47Z",
+            "label": {
+              "name": "ticket:guest-filter"
+            }
+          },
+          {
+            "__typename": "LabeledEvent",
+            "createdAt": "2026-10-20T16:31:47Z",
+            "label": {
+              "name": "station:spec"
+            }
+          },
+          {
+            "__typename": "UnlabeledEvent",
+            "createdAt": "2026-10-20T16:32:11Z",
+            "label": {
+              "name": "station:spec"
+            }
+          },
+          {
+            "__typename": "LabeledEvent",
+            "createdAt": "2026-10-20T16:32:12Z",
+            "label": {
+              "name": "station:spec-approval"
+            }
+          },
+          {
+            "__typename": "LabeledEvent",
+            "createdAt": "2026-10-20T16:39:42Z",
+            "label": {
+              "name": "spec:rejected"
+            }
+          },
+          {
+            "__typename": "LabeledEvent",
+            "createdAt": "2026-10-20T16:39:51Z",
+            "label": {
+              "name": "outcome:rejected"
+            }
+          },
+          {
+            "__typename": "UnlabeledEvent",
+            "createdAt": "2026-10-20T16:39:51Z",
+            "label": {
+              "name": "station:spec-approval"
+            }
+          },
+          {
+            "__typename": "ClosedEvent",
+            "createdAt": "2026-10-20T16:39:53Z"
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -46,7 +46,7 @@ type RunView = {
 - **Under the grid:** a legend of the seven shapes, and the line "Recorded from GitHub on 14 Dec 2026, not live yet" with the real date of the recording.
 - **Width:** the table sits in a box that scrolls sideways under 860 px. The phone layout is STAGE-003-003.
 
-**Times.** Under 90 s: `24 s`. Under 90 min: `6 min`. Under 48 h: `11.2 h`. Longer: `54 d`. A date: `21 Oct`.
+**Times.** Under 90 s: `24 s`. Under 90 min: `6 min`. Under 48 h: `11.2 h`. Longer: `54 d`. A date: `21 Oct`, in UTC with a fixed locale, so the server's zone never changes the page or a test.
 
 **Colours.** Page `#E9EBEC`, table `#FFFFFF`, text `#16202A`, small text `#5B6770`, rules `#D5DADD`, running `#1F6FB2`, waiting `#F2A900`, failed `#C8321E` (as text on white, `#A8281A`).
 
@@ -82,7 +82,7 @@ type RunView = {
 
 ## Progress
 
-- [ ] Built and committed on `panel/stage-003-001`
+- [x] Built and committed on `panel/stage-003-001`
 - [ ] Reviewed by a different agent
 - [ ] Pull request open, preview checked
 - [ ] Merged by Matias, relay check on production
