@@ -67,3 +67,18 @@ describe("where a run is when it passed over the spec approval", () => {
     expect(band([project(stopped, now)], now).runs[0]).toMatchObject({ station: "Build", how: "waiting 10 min" });
   });
 });
+
+describe("the work bar leaves out the stations the run did not need or reach", () => {
+  const now = new Date("2026-12-01T10:20:00Z");
+  const barOf = (events: [string, "on" | "off", string][]) => workBar(project(madeUp(events), now), now);
+
+  it("draws no block for a build that was passed over: spec and gates only", () => {
+    const bar = barOf([["2026-12-01T10:00:00Z", "on", "station:spec"], ["2026-12-01T10:05:00Z", "on", "station:gates"]]);
+    expect(bar.blocks.map((block) => block.station)).toEqual(["spec", "gates"]);
+  });
+
+  it("draws no block for a spec that was passed over: build only", () => {
+    const bar = barOf([["2026-12-01T10:00:00Z", "on", "station:build"]]);
+    expect(bar.blocks.map((block) => block.station)).toEqual(["build"]);
+  });
+});
