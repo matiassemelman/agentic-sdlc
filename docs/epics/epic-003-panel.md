@@ -43,6 +43,7 @@ STAGE-003-006 changes `packages/stations` and `build.yml`, and counts as checked
 
 1. One agent with a fresh context builds one stage. It reads `AGENTS.md`, `CODING_STANDARDS.md`, `GLOSSARY.md`, this file and its stage file, and nothing else first.
 2. It works on the branch `panel/stage-003-00N`, runs `pnpm lint`, `pnpm typecheck`, `pnpm test` and `pnpm build` from the root, and opens a pull request. Vercel builds a preview of `agentic-sdlc-factory` for it.
+   - Inside an agent's environment, Next.js 16.4.2 stops a build to show an upgrade notice, and a retry may stop again. Run the build gate as CI does, `env -i HOME="$HOME" PATH="$PATH" CI=1 pnpm build`: checked on 2026-12-14, 3 of 3 passed that way. Do not run the upgrade the notice suggests; it is Matias's decision.
 3. A different agent reviews the pull request against the stage file and `CODING_STANDARDS.md`.
 4. Matias tries the preview and merges. No agent merges, and no agent uses the admin bypass of the `main` ruleset.
 5. After the merge, the relay check below runs against production, and the table above gets the stage's status and pull request.
