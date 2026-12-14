@@ -52,7 +52,7 @@ Under 760 px each run is a block, not a table row: the card and the title on one
 
 ## Progress
 
-- [ ] Built and committed on `panel/stage-003-003`
+- [x] Built and committed on `panel/stage-003-003`
 - [ ] Reviewed by a different agent
 - [ ] Pull request open, preview checked
 - [ ] Merged by Matias, relay check on production
