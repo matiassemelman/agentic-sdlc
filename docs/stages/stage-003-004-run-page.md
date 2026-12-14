@@ -43,6 +43,6 @@ The page shows names, numbers and times only (D5 of the epic). It fetches no com
 ## Progress
 
 - [x] Built and committed on `panel/stage-003-004`
-- [ ] Reviewed by a different agent
+- [x] Reviewed by a different agent (2026-12-14: approved; four low findings fixed. One case is left as it is: when `escalated` comes off in the same second the run closes, the event list shows no "resumed", because the history cannot tell that from a run closed while stopped)
 - [ ] Pull request open, preview checked
 - [ ] Merged by Matias, relay check on production
