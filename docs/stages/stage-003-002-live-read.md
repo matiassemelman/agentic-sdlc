@@ -4,7 +4,7 @@ Epic: [`../epics/epic-003-panel.md`](../epics/epic-003-panel.md). Read it first.
 
 After this stage the grid shows what GitHub holds now, at most a few seconds old, and keeps working when GitHub does not answer.
 
-It lands after STAGE-003-003 and STAGE-003-004, which were built on the recording. The grid, the band and the run page all read through `apps/factory/lib/panel/recorded.ts`, so their source changes here, in that one place.
+It lands after STAGE-003-003, STAGE-003-004 and STAGE-003-007, which were built on the recording. The grid, the band and the run page all read through `apps/factory/lib/panel/recorded.ts`, so their source changes here, in that one place.
 
 ## Before it starts
 
