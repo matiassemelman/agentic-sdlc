@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { formatDate, formatDateTime, formatDuration } from "./format";
+import { formatDate, formatDateTime, formatDuration, updatedAgo } from "./format";
 
 describe("formatDuration", () => {
   it("writes seconds under 90 s", () => {
@@ -53,5 +53,17 @@ describe("formatDateTime", () => {
 
   it("writes the viewer's zone, with the day it falls on there", () => {
     expect(formatDateTime("2026-10-21T01:36:38Z", "America/Argentina/Buenos_Aires")).toEqual({ text: "20 Oct 2026, 22:36:38", zone: "GMT-3" });
+  });
+});
+
+describe("updatedAgo", () => {
+  it("says how old the data is", () => {
+    expect(updatedAgo(4)).toBe("Updated 4 s ago");
+    expect(updatedAgo(150)).toBe("Updated 3 min ago");
+  });
+
+  it("says 'just now' under a second", () => {
+    expect(updatedAgo(0)).toBe("Updated just now");
+    expect(updatedAgo(0.4)).toBe("Updated just now");
   });
 });

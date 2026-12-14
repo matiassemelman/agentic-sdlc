@@ -1,7 +1,8 @@
 import Link from "next/link";
 import { band, STATION_NAMES, type Band } from "../lib/panel/band";
-import { formatDate, formatDuration } from "../lib/panel/format";
+import { formatDate, formatDuration, updatedAgo } from "../lib/panel/format";
 import { reached, resultOf, STATIONS, type Cell, type CellState, type RunView } from "../lib/panel/project";
+import type { PanelRead } from "../lib/panel/source";
 import { Shape, stateLabel } from "./shapes";
 
 // The grid shows this many runs; "Show more" shows the rest (EPIC-003, D4).
@@ -96,6 +97,19 @@ function Row({ run }: { run: RunView }) {
   );
 }
 
+const head = () => (
+  <tr>
+    <th scope="col">Run</th>
+    {STATIONS.map((station, i) => (
+      <th key={station} scope="col">
+        {STATION_NAMES[station]}
+        <small>{WHO[i]}</small>
+      </th>
+    ))}
+    <th scope="col">Result</th>
+  </tr>
+);
+
 function BandView({ band: b }: { band: Band }) {
   return (
     <section className="band" style={{ background: b.background, color: b.text }} aria-labelledby="band-headline">
@@ -118,32 +132,44 @@ function BandView({ band: b }: { band: Band }) {
   );
 }
 
-export function Panel({ runs, now, showAll }: { runs: RunView[]; now: Date; showAll: boolean }) {
+// What the page says about its read: a notice when a read failed or was cut short, and how old the data is.
+export function Notice({ read }: { read: PanelRead }) {
+  return read.notice ? (
+    <p className="notice" role="status">
+      {read.notice}
+    </p>
+  ) : null;
+}
+
+export function Updated({ read }: { read: PanelRead }) {
+  return read.at ? <p className="updated">{updatedAgo((read.now.getTime() - read.at.getTime()) / 1000)}</p> : null;
+}
+
+export function Panel({ read, showAll }: { read: PanelRead; showAll: boolean }) {
+  const { runs } = read;
+  const known = read.at !== null; // with no good answer the panel does not know the line is idle, or that there are no runs
   const shown = showAll ? runs : runs.slice(0, PAGE_SIZE);
   const hidden = runs.length - shown.length;
   return (
     <main className="panel">
       <h1>agentic-sdlc factory</h1>
       <p className="lede">Every run of the factory, station by station. People decide on the board.</p>
-      <BandView band={band(runs, now)} />
-      {runs.length === 0 ? (
+      <Notice read={read} />
+      {read.at ? <BandView band={band(runs, read.at)} /> : null}
+      {!known ? (
+        <div className="scroll">
+          <table>
+            <thead>{head()}</thead>
+            <tbody />
+          </table>
+        </div>
+      ) : runs.length === 0 ? (
         <p className="empty">No runs yet.</p>
       ) : (
         <>
           <div className="scroll">
             <table>
-              <thead>
-                <tr>
-                  <th scope="col">Run</th>
-                  {STATIONS.map((station, i) => (
-                    <th key={station} scope="col">
-                      {STATION_NAMES[station]}
-                      <small>{WHO[i]}</small>
-                    </th>
-                  ))}
-                  <th scope="col">Result</th>
-                </tr>
-              </thead>
+              <thead>{head()}</thead>
               <tbody>
                 {shown.map((run) => (
                   <Row key={run.number} run={run} />
@@ -168,7 +194,7 @@ export function Panel({ runs, now, showAll }: { runs: RunView[]; now: Date; show
           </ul>
         </>
       )}
-      <p className="recorded">Recorded from GitHub on {formatDate(now.toISOString(), { year: true })}, not live yet.</p>
+      <Updated read={read} />
     </main>
   );
 }

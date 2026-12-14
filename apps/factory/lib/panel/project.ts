@@ -162,9 +162,12 @@ export function sortRuns(runs: RunView[]): RunView[] {
   return [...runs].sort((a, b) => Number(b.open) - Number(a.open) || b.number - a.number);
 }
 
-// The run a path segment names. Only a plain number counts: "019", "1e1" and "0x13" are not run #19.
+// Only a plain number can name a run: "019", "1e1" and "0x13" are not run #19.
+export const isRunNumber = (segment: string) => /^[1-9]\d*$/.test(segment);
+
+// The run a path segment names.
 export function findRun(runs: RunView[], segment: string): RunView | undefined {
-  return /^[1-9]\d*$/.test(segment) ? runs.find((run) => run.number === Number(segment)) : undefined;
+  return isRunNumber(segment) ? runs.find((run) => run.number === Number(segment)) : undefined;
 }
 
 // A station the run got to: not-reached and not-needed cells have no span, no block, no flag and no event.
