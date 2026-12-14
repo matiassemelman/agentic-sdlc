@@ -4,6 +4,8 @@ Epic: [`../epics/epic-003-panel.md`](../epics/epic-003-panel.md). Read it first.
 
 After this stage the first screen is complete: one band says what state the line is in, and the grid reads well on a phone and with a keyboard.
 
+It builds on what STAGE-003-001 left: the recorded runs, with the page's clock at the time of the recording. The live read (STAGE-003-002) can land before or after it.
+
 ## Steps
 
 1. Write the band as a pure function from the runs and a clock to its headline, its colour and its list, with tests. Put the band above the grid.
@@ -50,7 +52,7 @@ Under 760 px each run is a block, not a table row: the card and the title on one
 
 ## Progress
 
-- [ ] Built and committed on `panel/stage-003-003`
-- [ ] Reviewed by a different agent
+- [x] Built and committed on `panel/stage-003-003`
+- [x] Reviewed by a different agent (2026-12-14: approved; three low findings fixed. The band keeps no shape: its headline says the state in words)
 - [ ] Pull request open, preview checked
 - [ ] Merged by Matias, relay check on production

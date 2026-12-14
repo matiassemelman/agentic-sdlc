@@ -37,7 +37,7 @@ export const PARKED_AFTER_SECONDS = 7 * 24 * 60 * 60;
 
 const REPO_URL = "https://github.com/matiassemelman/agentic-sdlc";
 // The stations where a person decides: their whole span is a wait.
-const PERSON_STATIONS: readonly Station[] = ["spec-approval", "maintainer"];
+export const PERSON_STATIONS: readonly Station[] = ["spec-approval", "maintainer"];
 // `spec:rejected` is the older name of `outcome:rejected`.
 const OUTCOME_LABELS: Record<string, Exclude<Outcome, "cut">> = {
   "outcome:merged": "merged",

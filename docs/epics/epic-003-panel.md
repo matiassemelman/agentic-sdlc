@@ -32,7 +32,7 @@ Three first screens and three data plans were compared on the 11 real runs. The 
 |---|---|---|---|
 | [STAGE-003-001](../stages/stage-003-001-grid-on-recorded-runs.md) | The projection and the grid, on the 11 recorded runs | Built and reviewed on 2026-12-14; waits for the push, the preview and Matias's merge | |
 | [STAGE-003-002](../stages/stage-003-002-live-read.md) | The live read from GitHub, the cache, the notice when it fails | Waits for 001 and for the token | |
-| [STAGE-003-003](../stages/stage-003-003-band-and-phone.md) | The band on top, the phone layout, keyboard and contrast | Waits for 002 | |
+| [STAGE-003-003](../stages/stage-003-003-band-and-phone.md) | The band on top, the phone layout, keyboard and contrast | Built and reviewed on 2026-12-14, on top of 001; waits for the push, the preview and Matias's merge | |
 | [STAGE-003-004](../stages/stage-003-004-run-page.md) | The run page with the work bar | Waits for 003 | |
 | STAGE-003-005 | The line with replay, at `/line` | Not designed | |
 | STAGE-003-006 | Tokens and USD per station | Needs Matias's go-ahead | |
@@ -43,6 +43,7 @@ STAGE-003-006 changes `packages/stations` and `build.yml`, and counts as checked
 
 1. One agent with a fresh context builds one stage. It reads `AGENTS.md`, `CODING_STANDARDS.md`, `GLOSSARY.md`, this file and its stage file, and nothing else first.
 2. It works on the branch `panel/stage-003-00N`, runs `pnpm lint`, `pnpm typecheck`, `pnpm test` and `pnpm build` from the root, and opens a pull request. Vercel builds a preview of `agentic-sdlc-factory` for it.
+   - Inside an agent's environment, Next.js 16.4.2 stops a build to show an upgrade notice, and a retry may stop again. Run the build gate as CI does, `env -i HOME="$HOME" PATH="$PATH" CI=1 pnpm build`: checked on 2026-12-14, 3 of 3 passed that way. Do not run the upgrade the notice suggests; it is Matias's decision.
 3. A different agent reviews the pull request against the stage file and `CODING_STANDARDS.md`.
 4. Matias tries the preview and merges. No agent merges, and no agent uses the admin bypass of the `main` ruleset.
 5. After the merge, the relay check below runs against production, and the table above gets the stage's status and pull request.

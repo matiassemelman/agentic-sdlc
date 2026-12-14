@@ -157,3 +157,147 @@ tbody th {
   clip-path: inset(50%);
   white-space: nowrap;
 }
+
+.band {
+  margin: 0 0 1rem;
+  padding: 1rem 1.25rem;
+  overflow-wrap: anywhere;
+}
+
+.band h2 {
+  margin: 0;
+  font-family: var(--font-barlow-condensed), system-ui, sans-serif;
+  font-size: 1.75rem;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+}
+
+.band p {
+  margin: 0.25rem 0 0;
+}
+
+.band ul {
+  margin: 0.5rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.band li {
+  padding: 0.25rem 0;
+}
+
+.band-detail {
+  display: block;
+}
+
+.empty {
+  margin: 0;
+  padding: 1.5rem 1.25rem;
+  background: var(--table);
+  border: 1px solid var(--rule);
+}
+
+.more {
+  margin: 0.5rem 0 0;
+}
+
+.more a {
+  display: inline-block;
+  padding: 0.6rem 0;
+  font-weight: 600;
+}
+
+.station-name {
+  display: none;
+}
+
+/* The phone: each run is a block, not a table row. A station shows its shape only; the shape keeps its name. */
+@media (max-width: 759px) {
+  .panel {
+    padding: 1.25rem 0.75rem 2rem;
+  }
+
+  .scroll {
+    overflow: visible;
+    background: transparent;
+    border: 0;
+  }
+
+  table,
+  tbody {
+    display: block;
+    min-width: 0;
+  }
+
+  thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+
+  tbody tr {
+    display: grid;
+    grid-template-columns: repeat(5, 2.25rem) minmax(0, 1fr);
+    align-items: center;
+    margin: 0 0 0.5rem;
+    padding: 0 0.75rem 0.5rem;
+    background: var(--table);
+    border: 1px solid var(--rule);
+  }
+
+  tbody th,
+  td {
+    padding: 0;
+    border: 0;
+  }
+
+  tbody th {
+    grid-column: 1 / -1;
+    display: flex;
+    align-items: center;
+    min-width: 0;
+    min-height: 44px;
+  }
+
+  .title {
+    flex: 1;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .run-link {
+    flex: none;
+    display: flex;
+    align-items: center;
+    min-height: 44px;
+    padding-left: 0.75rem;
+    white-space: nowrap;
+  }
+
+  td.station {
+    position: relative;
+  }
+
+  .station .label,
+  .station .detail {
+    display: none;
+  }
+
+  .station-name {
+    display: block;
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  td.result {
+    padding-left: 0.5rem;
+  }
+}
