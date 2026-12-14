@@ -4,6 +4,8 @@ Epic: [`../epics/epic-003-panel.md`](../epics/epic-003-panel.md). Read it first.
 
 After this stage the first screen is complete: one band says what state the line is in, and the grid reads well on a phone and with a keyboard.
 
+It builds on what STAGE-003-001 left: the recorded runs, with the page's clock at the time of the recording. The live read (STAGE-003-002) can land before or after it.
+
 ## Steps
 
 1. Write the band as a pure function from the runs and a clock to its headline, its colour and its list, with tests. Put the band above the grid.
