@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import recorded from "./recorded-runs.json";
-import { PARKED_AFTER_SECONDS, project, resultOf, sortRuns, type CellState, type RecordedEvent, type RecordedIssue } from "./project";
+import { findRun, PARKED_AFTER_SECONDS, project, resultOf, sortRuns, type CellState, type RecordedEvent, type RecordedIssue } from "./project";
 
 const { recordedAt, issues } = recorded as unknown as { recordedAt: string; issues: RecordedIssue[] };
 const at = new Date(recordedAt);
@@ -229,5 +229,25 @@ describe("sortRuns", () => {
     const runs = [recordedRun(4), recordedRun(41)];
     sortRuns(runs);
     expect(runs.map((r) => r.number)).toEqual([4, 41]);
+  });
+});
+
+describe("findRun", () => {
+  const runs = issues.map((issue) => project(issue, at));
+
+  it("finds a run by its number", () => {
+    expect(findRun(runs, "19")?.number).toBe(19);
+    expect(findRun(runs, "4")?.number).toBe(4);
+  });
+
+  it("finds nothing for a number that is not a run", () => {
+    expect(findRun(runs, "999")).toBeUndefined();
+    expect(findRun(runs, "0")).toBeUndefined();
+  });
+
+  it("finds nothing for text that Number() would still read as a run's number", () => {
+    for (const segment of ["abc", "", "019", "19.0", "1.9e1", "0x13", " 19", "19 ", "+19", "-19"]) {
+      expect(findRun(runs, segment), `"${segment}"`).toBeUndefined();
+    }
   });
 });

@@ -7,7 +7,7 @@ After this stage a row of the grid opens the page of its run, at `/runs/<number>
 ## Steps
 
 1. Write the work bar's layout as a pure function from a run's view to blocks and flags, with tests.
-2. Write the page at `apps/factory/app/runs/[number]/page.tsx`. It reads the same `readPanel()` as the grid; it adds no query.
+2. Write the page at `apps/factory/app/runs/[number]/page.tsx`. It reads the same source as the grid: the recording until STAGE-003-002 lands, `readPanel()` after. It adds no query.
 3. Make each row of the grid a link to its run, and each station cell a link to that station on the run page.
 4. Run the four gates from the root, then the relay check of the epic on the preview.
 
@@ -42,7 +42,7 @@ The page shows names, numbers and times only (D5 of the epic). It fetches no com
 
 ## Progress
 
-- [ ] Built and committed on `panel/stage-003-004`
-- [ ] Reviewed by a different agent
+- [x] Built and committed on `panel/stage-003-004`
+- [x] Reviewed by a different agent (2026-12-14: approved; four low findings fixed. One case is left as it is: when `escalated` comes off in the same second the run closes, the event list shows no "resumed", because the history cannot tell that from a run closed while stopped)
 - [ ] Pull request open, preview checked
 - [ ] Merged by Matias, relay check on production

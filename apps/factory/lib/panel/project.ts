@@ -13,6 +13,7 @@ export type RunView = {
   title: string;
   url: string;
   open: boolean;
+  closedAt: string | null; // when the run closed, from the history
   outcome: Outcome | null;
   cells: Cell[];
 };
@@ -146,6 +147,7 @@ export function project(issue: RecordedIssue, now: Date): RunView {
     title: card ? issue.title.slice(card[0].length) : issue.title,
     url: `${REPO_URL}/issues/${issue.number}`,
     open,
+    closedAt,
     outcome,
     cells,
   };
@@ -154,6 +156,11 @@ export function project(issue: RecordedIssue, now: Date): RunView {
 // Open runs first, then by run number, newest first.
 export function sortRuns(runs: RunView[]): RunView[] {
   return [...runs].sort((a, b) => Number(b.open) - Number(a.open) || b.number - a.number);
+}
+
+// The run a path segment names. Only a plain number counts: "019", "1e1" and "0x13" are not run #19.
+export function findRun(runs: RunView[], segment: string): RunView | undefined {
+  return /^[1-9]\d*$/.test(segment) ? runs.find((run) => run.number === Number(segment)) : undefined;
 }
 
 // The word the grid's Result column shows.

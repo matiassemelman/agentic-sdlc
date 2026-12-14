@@ -19,7 +19,7 @@ const LEGEND: { state: CellState; label: string }[] = [
   { state: "cut", label: `${stateLabel("cut")}, stopped with its station still on` },
 ];
 
-const RESULT_STATE: Record<ReturnType<typeof resultOf>, CellState> = {
+export const RESULT_STATE: Record<ReturnType<typeof resultOf>, CellState> = {
   Merged: "passed",
   Failed: "failed",
   Rejected: "rejected",
@@ -29,14 +29,14 @@ const RESULT_STATE: Record<ReturnType<typeof resultOf>, CellState> = {
   Running: "running",
 };
 
-const TEXT_CLASS: Partial<Record<CellState, string>> = { failed: "failed-text", rejected: "failed-text", running: "running-text" };
+export const TEXT_CLASS: Partial<Record<CellState, string>> = { failed: "failed-text", rejected: "failed-text", running: "running-text" };
 
 const stoppedFor = (count: number) => `stopped ${count === 1 ? "once" : count === 2 ? "twice" : `${count} times`} for a person`;
 
-function StationCell({ cell }: { cell: Cell }) {
+function StationCell({ cell, run }: { cell: Cell; run: RunView }) {
   const factory = cell.station === "spec" || cell.station === "build" || cell.station === "gates";
-  return (
-    <td className="station">
+  const content = (
+    <>
       <span className="state">
         <Shape state={cell.state} />
         <span className="station-name">{STATION_NAMES[cell.station]}</span>
@@ -45,6 +45,17 @@ function StationCell({ cell }: { cell: Cell }) {
       {cell.state === "parked" && cell.span ? <span className="small detail">since {formatDate(cell.span.from)}</span> : null}
       {cell.state !== "parked" && cell.workedSeconds !== null ? <span className="small detail">{formatDuration(cell.workedSeconds)}</span> : null}
       {factory && cell.waits.length > 0 ? <span className="small detail">{stoppedFor(cell.waits.length)}</span> : null}
+    </>
+  );
+  return (
+    <td className="station">
+      {cell.state === "not-reached" ? (
+        content
+      ) : (
+        <Link className="cell-link" href={`/runs/${run.number}#station-${cell.station}`} prefetch={false}>
+          {content}
+        </Link>
+      )}
     </td>
   );
 }
@@ -55,22 +66,24 @@ function Row({ run }: { run: RunView }) {
   return (
     <tr>
       <th scope="row">
-        <span className="title">
-          {run.card ? (
-            <>
-              <span className="card">{run.card}</span> {run.title}
-            </>
-          ) : (
-            run.title
-          )}
-        </span>
-        <a className="small run-link" href={run.url}>
-          run #{run.number}
-          {run.card ? "" : ", no card"}
-        </a>
+        <Link className="row-link" href={`/runs/${run.number}`} prefetch={false}>
+          <span className="title">
+            {run.card ? (
+              <>
+                <span className="card">{run.card}</span> {run.title}
+              </>
+            ) : (
+              run.title
+            )}
+          </span>
+          <span className="small run-no">
+            run #{run.number}
+            {run.card ? "" : ", no card"}
+          </span>
+        </Link>
       </th>
       {run.cells.map((cell) => (
-        <StationCell key={cell.station} cell={cell} />
+        <StationCell key={cell.station} cell={cell} run={run} />
       ))}
       <td className="result">
         <span className="state">
