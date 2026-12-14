@@ -34,4 +34,4 @@ Goal: an idea goes from a design session to production through every station in 
 12. **STAGE-001-012** Context graph built in CI + `graph` CLI.
 13. **STAGE-001-013** Tickets a guest writes: the Maintainer's triage, the spec station may refuse, the whole hotel code as context, untrusted text kept apart in the prompt.
 
-Next epics: EPIC-002 panel (v1), EPIC-003 benchmark of executor models (v2).
+Next epics: EPIC-002 a second factory, EPIC-003 the panel (v1). The benchmark of executor models (v2) has no number yet.

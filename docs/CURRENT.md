@@ -1,12 +1,18 @@
 # Current Work Status
 
-**Updated:** 2026-10-21 (evening)
+**Updated:** 2026-12-14
 
 ## Active Epic
-**EPIC-001:** Factory v0, from a design session to production (reordered 2026-10-20: verification first, people on the loop)
-**File:** `docs/epics/epic-001-factory-v0.md`
+**EPIC-003:** The panel, every run at a glance (decided 2026-12-14)
+**File:** `docs/epics/epic-003-panel.md`
+**Paused:** EPIC-001 (`docs/epics/epic-001-factory-v0.md`, reordered 2026-10-20: verification first, people on the loop), at the live drag of STAGE-001-006 and at 005 to 013. No run since 2026-10-21. EPIC-002 (a second factory) is decided and not started; its file is not committed yet.
 
 ## Active Stage
+**STAGE-003-001:** The projection and the grid, on the 11 recorded runs
+**File:** `docs/stages/stage-003-001-grid-on-recorded-runs.md`
+**Phase:** Ready to build. The epic's table is the tracker: one row per stage, with its status and its pull request.
+
+## Last stage of EPIC-001
 **STAGE-001-006 (first slice):** Epics on the board, one drag queues them
 **File:** `docs/stages/stage-001-006-epics.md`
 **Phase:** Built and merged (PR #35 Seed files epics, PR #36 Board queues the epic); Seed ran live and filed the epic. **The queue ran live on 2026-10-21, in the interview demo:** one drag of KAN-6 ran KAN-6 (run #39, PR #40) and then KAN-7 (run #41, PR #42), both to Merge with every gate green. KAN-7: spec 24 s, build 6 min, gates 4.5 min. KAN-6's gates took 15 min (GitHub was degraded).
@@ -28,6 +34,8 @@
 
 ## Next Action
 Lookups (watch a run or a PR, read the board, start a run, retry a build, show a guard red, Jira ids, secrets): `docs/runbook.md`.
+
+**Now, EPIC-003:** build STAGE-003-001 as its file says, then follow the epic's table. STAGE-003-002 needs `PANEL_GITHUB_TOKEN` in Vercel, which Matias creates. The items below are EPIC-001's, as they stood on 2026-10-21.
 
 1. **Done on 2026-10-21: the visual of the whole system** (map, one run step by step, how it was built), a private Artifact page: https://claude.ai/artifact/J3nfopg7FpKcv7JriKrtHC. The interview demo used it and passed.
 2. **PRs #40 and #42 conflict.** Once #40 merges, #42 conflicts in `RoomList.tsx` and `e2e/home.spec.ts`. The queue starts the next card when the last one reaches Merge (a run at `station:maintainer` does not keep the factory busy, `board.ts`), so two cards of one epic are built on the same `main`, and nothing rebases an open PR when `main` moves. Decide: wait for the merge before the next card of an epic, or rebase open PRs on each push to `main` (self-healing, 005+).

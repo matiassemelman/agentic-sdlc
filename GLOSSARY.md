@@ -46,6 +46,13 @@ _Avoid_: job, execution, pipeline run
 One step of a run where a single agent, gate or person acts on the change.
 _Avoid_: stage, phase, step
 
+**Panel**:
+The read-only page where anyone sees every run, station by station.
+_Avoid_: dashboard, board
+
+**Parked**:
+A run that has waited for a person for more than 7 days.
+
 **Spec**:
 The written definition of a ticket, with acceptance criteria, approved before any code is written: by the spec gate, or by a person when the gate escalates it.
 _Avoid_: plan, design doc, requirements
